@@ -1042,6 +1042,46 @@ svg.sb-viz{height:118px}
 .sis-caixa-chips button:hover{opacity:1}
 .sis-caixa-chips button.on{opacity:1;border-color:var(--acc);color:var(--acc)}
 </style>
+<style>
+/* ===== MJ-DEZ ===== */
+/* site inteiro rolando dentro do monitor */
+.pf4-screen img.pf4-full{position:absolute; left:0; top:0; width:100%; height:auto; object-fit:initial; opacity:0; transform:translateY(0); transition:opacity .35s ease; will-change:transform; clip-path:none}
+.pf4-screen.rolando img.pf4-full{opacity:1}
+.pf4-dica{position:absolute; left:12px; bottom:12px; z-index:2; display:inline-flex; align-items:center; gap:7px; font-family:var(--f-mono); font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#e8ecf7; background:rgba(8,10,18,.78); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:6px 11px; pointer-events:none; opacity:0; transform:translateY(6px); transition:opacity .35s, transform .35s}
+.pf4-dica i{width:7px; height:11px; border:1.5px solid currentColor; border-radius:5px; position:relative}
+.pf4-dica i::after{content:""; position:absolute; left:50%; top:2px; width:1.5px; height:3px; margin-left:-.75px; background:currentColor; border-radius:1px; animation:mjRoda 1.4s infinite}
+@keyframes mjRoda{0%{transform:translateY(0);opacity:1}70%{transform:translateY(3px);opacity:0}100%{opacity:0}}
+.pf4-screen.tem-full .pf4-dica{opacity:1; transform:none}
+.pf4-screen.rolando .pf4-dica{opacity:0}
+.pf4-rolagem{position:absolute; right:6px; top:8px; bottom:8px; width:3px; border-radius:3px; background:rgba(255,255,255,.12); z-index:2; opacity:0; transition:opacity .3s; pointer-events:none}
+.pf4-rolagem b{position:absolute; left:0; right:0; top:0; height:18%; border-radius:3px; background:var(--acc,#22E7CE)}
+.pf4-screen.rolando .pf4-rolagem{opacity:1}
+@media (hover:none){ .pf4-dica{display:none} }
+/* carrossel no celular */
+.mj-car-nav{display:none}
+@media (max-width:760px){
+  [data-car]{display:flex!important; gap:12px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -26px; padding:4px 26px 8px; scroll-padding:0 26px; align-items:stretch}
+  [data-car]::-webkit-scrollbar{display:none}
+  [data-car]>*{flex:0 0 86%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always}
+  [data-car]>.pf4-case{border:1px solid var(--glass-bd); border-radius:20px; background:var(--glass); padding:16px 16px 20px; gap:18px; align-content:start}
+  [data-car]>.pf4-case .pf4-media{margin-bottom:22px}
+  [data-car]>.pf4-case .pf4-phone{width:26%; min-width:0; right:-6px; bottom:-16px; padding:4px; border-radius:16px}
+  [data-car]>.pf4-case .pf4-phone img{border-radius:12px}
+  [data-car]>.pf4-case .pf4-info p{font-size:15px}
+  .sis-list[data-car]{margin-bottom:0}
+  .mj-car-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0 34px}
+  .mj-car-nav .mj-pontos{display:flex; gap:5px; flex-wrap:nowrap; flex:1; min-width:0; overflow:hidden}
+  .mj-car-nav .mj-pontos i{flex:none; width:7px; height:7px; border-radius:50%; background:var(--glass-bd); transition:background .25s, width .25s}
+  .mj-car-nav .mj-pontos i.on{width:20px; border-radius:4px; background:var(--cyan,#22E7CE)}
+  .mj-car-nav .mj-txt{font-family:var(--f-mono); font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--ink-soft); white-space:nowrap}
+  .mj-car-nav button{width:40px; height:40px; border-radius:50%; border:1px solid var(--glass-bd); background:var(--glass); color:var(--ink); display:grid; place-items:center; font-size:17px; line-height:1; cursor:pointer; flex:none}
+  .mj-car-nav button:disabled{opacity:.35}
+  .mj-car-nav .mj-bts{display:flex; gap:8px; flex:none}
+}
+@media (max-width:560px){
+  [data-car]{margin:0 -18px; padding:4px 18px 8px; scroll-padding:0 18px}
+}
+</style>
 </head>
 <body>
 
@@ -1211,12 +1251,12 @@ svg.sb-viz{height:118px}
       <h2>Real websites, live online, built to sell.</h2>
       <p>No templates, no fake screenshots. Every project below is live and you can browse it right now. Custom software comes right after.</p>
     </div>
-    <div class="pf4-list">
+    <div class="pf4-list" data-car="trabalhos">
       <article class="pf4-case" style="--acc:#1F6FB8">
         <div class="pf4-media">
           <a class="pf4-shell" href="https://www.imobiliariakiesel.com.br/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <span class="pf4-bar"><i></i><i></i><i></i><b>imobiliariakiesel.com.br</b><em>live</em></span>
-            <span class="pf4-screen"><img src="/img/kiesel-desk-1280.webp" srcset="/img/kiesel-desk-640.webp 640w, /img/kiesel-desk-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1280" height="800" alt="Imobiliária Kiesel website, desktop version" loading="lazy" decoding="async"></span>
+            <span class="pf4-screen" data-full="kiesel" data-fh="6400"><img src="/img/kiesel-desk-1280.webp" srcset="/img/kiesel-desk-640.webp 640w, /img/kiesel-desk-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1280" height="800" alt="Imobiliária Kiesel website, desktop version" loading="lazy" decoding="async"></span>
           </a>
           <span class="pf4-phone"><img src="/img/kiesel-cel-320.webp" srcset="/img/kiesel-cel-320.webp 320w, /img/kiesel-cel-600.webp 600w" sizes="(max-width:1023px) 175px, 135px" alt="" loading="lazy" decoding="async"></span>
         </div>
@@ -1232,7 +1272,7 @@ svg.sb-viz{height:118px}
         <div class="pf4-media">
           <a class="pf4-shell" href="https://grupolarssen.com.br/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <span class="pf4-bar"><i></i><i></i><i></i><b>grupolarssen.com.br</b><em>live</em></span>
-            <span class="pf4-screen"><img src="/img/larssen-desk-1280.webp" srcset="/img/larssen-desk-640.webp 640w, /img/larssen-desk-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1280" height="800" alt="Grupo Larssen website, desktop version" loading="lazy" decoding="async"></span>
+            <span class="pf4-screen" data-full="larssen" data-fh="6400"><img src="/img/larssen-desk-1280.webp" srcset="/img/larssen-desk-640.webp 640w, /img/larssen-desk-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1280" height="800" alt="Grupo Larssen website, desktop version" loading="lazy" decoding="async"></span>
           </a>
           <span class="pf4-phone"><img src="/img/larssen-cel-320.webp" srcset="/img/larssen-cel-320.webp 320w, /img/larssen-cel-600.webp 600w" sizes="(max-width:1023px) 175px, 135px" alt="" loading="lazy" decoding="async"></span>
         </div>
@@ -1248,7 +1288,7 @@ svg.sb-viz{height:118px}
         <div class="pf4-media">
           <a class="pf4-shell" href="https://khausbrindes.com.br/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <span class="pf4-bar"><i></i><i></i><i></i><b>khausbrindes.com.br</b><em>live</em></span>
-            <span class="pf4-screen"><img src="/img/khaus-desk-1280.webp" srcset="/img/khaus-desk-640.webp 640w, /img/khaus-desk-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1280" height="800" alt="Khaus Brindes website, desktop version" loading="lazy" decoding="async"></span>
+            <span class="pf4-screen" data-full="khaus" data-fh="6400"><img src="/img/khaus-desk-1280.webp" srcset="/img/khaus-desk-640.webp 640w, /img/khaus-desk-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1280" height="800" alt="Khaus Brindes website, desktop version" loading="lazy" decoding="async"></span>
           </a>
           <span class="pf4-phone"><img src="/img/khaus-cel-320.webp" srcset="/img/khaus-cel-320.webp 320w, /img/khaus-cel-600.webp 600w" sizes="(max-width:1023px) 175px, 135px" alt="" loading="lazy" decoding="async"></span>
         </div>
@@ -1260,16 +1300,34 @@ svg.sb-viz{height:118px}
           <a class="btn btn-primary mag" href="https://khausbrindes.com.br/" target="_blank" rel="noopener">Open the site ↗</a>
         </div>
       </article>
+<!--SCHLOSSER-->
+      <article class="pf4-case" style="--acc:#BD8031">
+        <div class="pf4-media">
+          <a class="pf4-shell" href="https://schlosserpersonalizados.com.br/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <span class="pf4-bar"><i></i><i></i><i></i><b>schlosserpersonalizados.com.br</b><em>coming soon</em></span>
+            <span class="pf4-screen" data-full="schlosser" data-fh="6400"><img src="/img/schlosser-desk-1280.webp" srcset="/img/schlosser-desk-640.webp 640w, /img/schlosser-desk-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1280" height="800" alt="Schlosser Personalizados website, desktop version" loading="lazy" decoding="async"></span>
+          </a>
+          <span class="pf4-phone"><img src="/img/schlosser-cel-320.webp" srcset="/img/schlosser-cel-320.webp 320w, /img/schlosser-cel-600.webp 600w" sizes="(max-width:1023px) 175px, 135px" alt="" loading="lazy" decoding="async"></span>
+        </div>
+        <div class="pf4-info">
+          <span class="hud">04 — Print shop & custom merch · website, store and system</span>
+          <h3>Schlosser Personalizados</h3>
+          <p>Website, online store and production system working as one. The customer picks a product and requests a quote on the site; the order becomes a work order, moves through artwork and each production station, and a TV on the shop floor shows everything live. The promotional products catalog updates itself from the suppliers.</p>
+          <ul class="pf4-feats"><li>Store with quotes</li><li>Reseller area</li><li>Work orders</li><li>Live production on TV</li><li>Supplier catalog</li></ul>
+          <a class="btn btn-primary mag" href="https://schlosserpersonalizados.com.br/" target="_blank" rel="noopener">Launching soon ↗</a>
+        </div>
+      </article>
+<!--/SCHLOSSER-->
       <article class="pf4-case" style="--acc:#e0342c">
         <div class="pf4-media">
           <a class="pf4-shell" href="https://veiculomodel2.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <span class="pf4-bar"><i></i><i></i><i></i><b>veiculomodel2.vercel.app</b><em>live</em></span>
-            <span class="pf4-screen"><img data-shot="dark:desk" alt="Your Dealership, desktop version" loading="lazy" decoding="async"></span>
+            <span class="pf4-screen" data-full="revenda" data-fh="6274"><img data-shot="dark:desk" alt="Your Dealership, desktop version" loading="lazy" decoding="async"></span>
           </a>
           <span class="pf4-phone"><img data-shot="dark:phone" alt="" loading="lazy" decoding="async"></span>
         </div>
         <div class="pf4-info">
-          <span class="hud">04 — Car dealership · dark theme</span>
+          <span class="hud">05 — Car dealership · dark theme</span>
           <h3>Your Dealership</h3>
           <p>Featured showcase, inventory with photos and filters, search by affordable monthly payment, comparison, calculator and WhatsApp on every car. The owner does nothing: MAJEX keeps the inventory updated.</p>
           <ul class="pf4-feats"><li>Photo inventory</li><li>Search by payment</li><li>Compare cars</li><li>Calculator</li><li>WhatsApp per car</li></ul>
@@ -1280,12 +1338,12 @@ svg.sb-viz{height:118px}
         <div class="pf4-media">
           <a class="pf4-shell" href="https://veiculomodel1.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <span class="pf4-bar"><i></i><i></i><i></i><b>veiculomodel1.vercel.app</b><em>live</em></span>
-            <span class="pf4-screen"><img data-shot="light:desk" alt="Your Store, desktop version" loading="lazy" decoding="async"></span>
+            <span class="pf4-screen" data-full="loja" data-fh="6113"><img data-shot="light:desk" alt="Your Store, desktop version" loading="lazy" decoding="async"></span>
           </a>
           <span class="pf4-phone"><img data-shot="light:phone" alt="" loading="lazy" decoding="async"></span>
         </div>
         <div class="pf4-info">
-          <span class="hud">05 — Car dealership · light theme</span>
+          <span class="hud">06 — Car dealership · light theme</span>
           <h3>Your Store</h3>
           <p>The same system with a different personality: light, rounded, friendly. Proof that MAJEX doesn't sell templates, it sells identity.</p>
           <ul class="pf4-feats"><li>Same features</li><li>Unique design</li><li>Left-side showcase</li><li>Different typography</li><li>Brand colors</li></ul>
@@ -1296,12 +1354,12 @@ svg.sb-viz{height:118px}
         <div class="pf4-media">
           <a class="pf4-shell" href="https://restaurante-model-wheat.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <span class="pf4-bar"><i></i><i></i><i></i><b>restaurante-model-wheat.vercel.app</b><em>live</em></span>
-            <span class="pf4-screen"><img data-shot="food:desk" alt="Corner Diner, desktop version" loading="lazy" decoding="async"></span>
+            <span class="pf4-screen" data-full="lanche" data-fh="3742"><img data-shot="food:desk" alt="Corner Diner, desktop version" loading="lazy" decoding="async"></span>
           </a>
           <span class="pf4-phone"><img data-shot="food:phone" alt="" loading="lazy" decoding="async"></span>
         </div>
         <div class="pf4-info">
-          <span class="hud">06 — Restaurants and diners</span>
+          <span class="hud">07 — Restaurants and diners</span>
           <h3>Corner Diner</h3>
           <p>Mobile menu with per-item customization, instant drink and fries upsell, combos, coupons, delivery fee by area and payment. The order arrives ready and formatted in WhatsApp.</p>
           <ul class="pf4-feats"><li>Build the order</li><li>Smart upsell</li><li>Coupons and combos</li><li>Delivery or pickup</li><li>Order via WhatsApp</li></ul>
@@ -1313,7 +1371,7 @@ svg.sb-viz{height:118px}
           <span class="pf4-shell pf4-ghost"><span class="pf4-bar"><i></i><i></i><i></i><b>yourbusiness.com</b><em>coming soon</em></span><span class="pf4-screen"><span class="pf4-q">?</span></span></span>
         </div>
         <div class="pf4-info">
-          <span class="hud">07 — The next one</span>
+          <span class="hud">08 — The next one</span>
           <h3>Your website here.</h3>
           <p>Salon, store, clinic, factory, real estate, office. If your business exists, it deserves a spot on this list. Live in 2 to 7 days.</p>
           <a class="btn btn-wa mag" href="#contato">I want mine</a>
@@ -1335,7 +1393,7 @@ svg.sb-viz{height:118px}
       <ol class="sis-log" id="sisLog"></ol>
       <div class="sis-ops-kpi"><div><b data-sis-n="1284">0</b><span>messages today</span></div><div><b data-sis-n="37">0</b><span>quotes generated</span></div><div><b data-sis-n="96" data-sis-suf="%">0</b><span>tasks done hands-free</span></div></div>
     </div>
-    <div class="pf4-list sis-list">
+    <div class="pf4-list sis-list" data-car="sistemas">
       <article class="pf4-case sis-erp" style="--acc:#14b8a6">
         <div class="pf4-media">
           <span class="pf4-shell">
@@ -1415,7 +1473,7 @@ svg.sb-viz{height:118px}
       <span class="hud">Modules and automations</span>
       <h3>Pick where to start. The rest fits in.</h3>
     </div>
-    <div class="sis-bento" id="sisBento">
+    <div class="sis-bento" id="sisBento" data-car="módulos">
       <article class="sb big reveal"><span class="sb-n">01 · Module</span><h3>Finance</h3><p>Payables and receivables, cash flow, banks and reconciliation, with no loose spreadsheets.</p><ul class="sb-chips"><li>Due-date alerts</li><li>Cash flow</li><li>Reconciliation</li></ul><svg class="sb-viz" viewBox="0 0 280 110" aria-hidden="true"><g class="sb-bars"><rect x="8" y="58" width="22" height="46" rx="5" style="--d:0s"/><rect x="47" y="46" width="22" height="58" rx="5" style="--d:0.07s"/><rect x="86" y="52" width="22" height="52" rx="5" style="--d:0.14s"/><rect x="125" y="34" width="22" height="70" rx="5" style="--d:0.21000000000000002s"/><rect x="164" y="40" width="22" height="64" rx="5" style="--d:0.28s"/><rect x="203" y="20" width="22" height="84" rx="5" style="--d:0.35000000000000003s"/><rect x="242" y="8" width="22" height="96" rx="5" style="--d:0.42000000000000004s"/></g><path class="sb-line" d="M19 60 L58 50 L97 55 L136 38 L175 44 L214 24 L253 12" pathLength="1"/></svg></article>
       <article class="sb big reveal"><span class="sb-n">02 · Module</span><h3>Inventory control</h3><p>Stock in, stock out, transfers and counts from your phone, location by location.</p><ul class="sb-chips"><li>Minimum stock</li><li>Suggested orders</li><li>Stock count</li></ul><div class="sb-viz sb-niveis" aria-hidden="true"><div><span>Cooler box</span><i><b class="r" style="--w:14%;--d:0s"></b></i></div><div><span>Adhesive tape</span><i><b class="a" style="--w:32%;--d:0.12s"></b></i></div><div><span>16 oz tumbler</span><i><b class="o" style="--w:82%;--d:0.24s"></b></i></div></div></article>
       <article class="sb big reveal"><span class="sb-n">03 · Module</span><h3>HR department</h3><p>Employees, vacations, exams, safety gear, timesheets and payroll in one place.</p><ul class="sb-chips"><li>Deadline alerts</li><li>Timesheets</li><li>Payroll</li></ul><div class="sb-viz sb-pessoas" aria-hidden="true"><div class="sb-avs"><span style="--d:0s">AS</span><span style="--d:0.08s">BL</span><span style="--d:0.16s">CM</span><span style="--d:0.24s">DR</span><span style="--d:0.32s">EP</span><span class="mais">+57</span></div><div class="sb-al"><b>Vacation due in 21 days</b><em>schedule</em></div><div class="sb-al"><b>Periodic exam in 9 days</b><em class="ok">booked</em></div></div></article>
@@ -1446,7 +1504,7 @@ svg.sb-viz{height:118px}
       <h2>We build our own too.</h2>
       <p>The same care as our custom software, in ready-made apps any person or business can use.</p>
     </div>
-    <div class="pf4-list">
+    <div class="pf4-list" data-car="produtos">
       <article class="pf4-case" style="--acc:#E9B949">
         <div class="pf4-media">
           <span class="pf4-shell">
@@ -2345,6 +2403,68 @@ function vai(n){i=(n+im.length)%im.length;for(var k=0;k<im.length;k++){im[k].cla
 function liga(){parar();if(visivel)t=setInterval(function(){vai(i+1)},2800)}function parar(){if(t){clearInterval(t);t=null}}
 for(var k=0;k<bt.length;k++)(function(n){bt[n].addEventListener("click",function(){vai(n);liga()})})(k);
 if("IntersectionObserver" in window)new IntersectionObserver(function(e){visivel=e[0].isIntersecting;visivel?liga():parar()},{threshold:.3}).observe(f);else{visivel=true;liga()}})();
+</script>
+<script>
+/* ===== MJ-DEZ JS ===== */
+(function(){
+  /* site inteiro dentro do monitor */
+  var telas=[].slice.call(document.querySelectorAll('.pf4-screen[data-full]'));
+  var toque=window.matchMedia && matchMedia('(hover:none)').matches;
+  function prepara(t){
+    if(t._full) return; var n=t.getAttribute('data-full');
+    var im=new Image(); im.className='pf4-full'; im.alt=''; im.decoding='async';
+    im.sizes='(max-width:760px) 92vw, 660px';
+    im.srcset='/img/full/'+n+'-full-720.webp 720w, /img/full/'+n+'-full-1280.webp 1280w';
+    im.src='/img/full/'+n+'-full-720.webp';
+    im.onload=function(){ t.classList.add('tem-full'); };
+    t.appendChild(im); t._full=im;
+    var d=document.createElement('span'); d.className='pf4-dica'; d.innerHTML='<i></i>Hover to see the whole site'; t.appendChild(d);
+    var r=document.createElement('span'); r.className='pf4-rolagem'; r.innerHTML='<b></b>'; t.appendChild(r); t._barra=r.firstChild;
+  }
+  function distancia(t){ var im=t._full; var h=im.getBoundingClientRect().height||(t.clientWidth*(+t.getAttribute('data-fh'))/1280); return Math.max(0,h-t.clientHeight); }
+  function vai(t,dest,seg,ease){
+    var im=t._full; im.style.transition='opacity .35s ease, transform '+seg+'s '+ease; im.style.transform='translateY('+(-dest)+'px)';
+    var b=t._barra; if(b){ var tot=distancia(t)||1; b.style.transition='transform '+seg+'s '+ease; b.style.transform='translateY('+(dest/tot*(t.clientHeight-16)*0.82)+'px)'; }
+  }
+  function desce(t){ if(!t._full||!t.classList.contains('tem-full')) return false; var d=distancia(t); var seg=Math.min(9,Math.max(3,d/(t.clientWidth*0.7))); t.classList.add('rolando'); vai(t,d,seg,'cubic-bezier(.45,.05,.4,1)'); return seg; }
+  function sobe(t,rapido){ if(!t._full) return; vai(t,0,rapido?0.9:1.4,'cubic-bezier(.3,.7,.2,1)'); clearTimeout(t._fim); t._fim=setTimeout(function(){ t.classList.remove('rolando'); }, rapido?900:1400); }
+  if(!telas.length) return;
+  var perto=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ prepara(e.target); perto.unobserve(e.target); } }); },{rootMargin:'700px 0px'});
+  telas.forEach(function(t){ perto.observe(t); });
+  if(!toque){
+    telas.forEach(function(t){ var shell=t.closest('.pf4-shell')||t;
+      shell.addEventListener('mouseenter',function(){ prepara(t); clearTimeout(t._fim); desce(t); });
+      shell.addEventListener('mouseleave',function(){ sobe(t,true); });
+    });
+  } else {
+    /* celular: rola sozinho enquanto a tela está à vista; para quando sai */
+    function ciclo(t){ if(!t._vis) return; var seg=desce(t); if(seg===false){ t._tm=setTimeout(function(){ ciclo(t); },700); return; }
+      t._tm=setTimeout(function(){ if(!t._vis) return; sobe(t); t._tm=setTimeout(function(){ ciclo(t); }, 3200); }, seg*1000+1400); }
+    var vis=new IntersectionObserver(function(es){ es.forEach(function(e){ var t=e.target;
+      if(e.isIntersecting){ if(!t._vis){ t._vis=true; prepara(t); clearTimeout(t._tm); t._tm=setTimeout(function(){ ciclo(t); },1100); } }
+      else if(t._vis){ t._vis=false; clearTimeout(t._tm); sobe(t,true); } }); },{threshold:0.6});
+    telas.forEach(function(t){ vis.observe(t); });
+  }
+})();
+(function(){
+  /* carrossel no celular: pontos, contador e setas */
+  var mq=window.matchMedia('(max-width:760px)');
+  [].slice.call(document.querySelectorAll('[data-car]')).forEach(function(lista){
+    var itens=[].slice.call(lista.children); if(itens.length<2) return;
+    var nav=document.createElement('div'); nav.className='mj-car-nav';
+    var pts=''; for(var i=0;i<itens.length;i++) pts+='<i></i>';
+    nav.innerHTML='<div class="mj-pontos" aria-hidden="true">'+pts+'</div><span class="mj-txt">1 / '+itens.length+'</span><div class="mj-bts"><button type="button" class="mj-ant" aria-label="Previous">←</button><button type="button" class="mj-prox" aria-label="Next">→</button></div>';
+    lista.parentNode.insertBefore(nav, lista.nextSibling);
+    var bolas=nav.querySelectorAll('.mj-pontos i'), txt=nav.querySelector('.mj-txt'), ant=nav.querySelector('.mj-ant'), prox=nav.querySelector('.mj-prox');
+    function passo(){ var a=itens[0], b=itens[1]; return (b.offsetLeft-a.offsetLeft)||a.offsetWidth; }
+    function atual(){ return Math.max(0,Math.min(itens.length-1,Math.round(lista.scrollLeft/passo()))); }
+    function marca(){ if(!mq.matches) return; var k=atual(); for(var i=0;i<bolas.length;i++) bolas[i].classList.toggle('on',i===k); txt.textContent=(k+1)+' / '+itens.length+(k===0?' · swipe':''); ant.disabled=k===0; prox.disabled=k===itens.length-1; }
+    var pend=0; lista.addEventListener('scroll',function(){ if(pend) return; pend=requestAnimationFrame(function(){ pend=0; marca(); }); },{passive:true});
+    ant.addEventListener('click',function(){ lista.scrollTo({left:(atual()-1)*passo(),behavior:'smooth'}); });
+    prox.addEventListener('click',function(){ lista.scrollTo({left:(atual()+1)*passo(),behavior:'smooth'}); });
+    marca(); if(mq.addEventListener) mq.addEventListener('change',marca);
+  });
+})();
 </script>
 </body>
 </html>
