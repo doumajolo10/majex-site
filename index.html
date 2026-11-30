@@ -1082,6 +1082,93 @@ svg.sb-viz{height:118px}
   [data-car]{margin:0 -18px; padding:4px 18px 8px; scroll-padding:0 18px}
 }
 </style>
+<style>
+/* ===== MJ-DEZ2 ===== */
+/* faixa de clientes */
+.mj-quem{padding:30px 0 34px; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.mj-quem-t{display:block; font-family:var(--f-mono); font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:18px}
+.mj-quem-l{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr))}
+.mj-quem-l li{padding:2px 18px; border-left:1px solid var(--line); display:flex; flex-direction:column; gap:5px; min-width:0}
+.mj-quem-l li:first-child{padding-left:0; border-left:0}
+.mj-quem-l b{font-family:var(--f-display); font-weight:600; font-size:clamp(1rem,1.45vw,1.22rem); letter-spacing:-.01em; color:var(--ink); line-height:1.15}
+.mj-quem-l span{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft)}
+@media (max-width:760px){
+  .mj-quem{padding:24px 0 26px}
+  .mj-quem-l{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:16px}
+  .mj-quem-l li{padding:0 0 0 12px; border-left:1px solid var(--line)}
+  .mj-quem-l li:nth-child(odd){padding-left:0; border-left:0}
+  .mj-quem-l li:last-child{grid-column:1/-1}
+}
+/* comparação arrastável */
+.mj-cmp{margin:10px 0 34px}
+.mj-cmp-head{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:16px}
+.mj-cmp-head h3{font-size:clamp(1.25rem,2.1vw,1.7rem); letter-spacing:-.02em; margin:0}
+.mj-cmp-box{--p:50%; position:relative; height:clamp(360px,34vw,440px); border-radius:18px; overflow:hidden; border:1px solid var(--glass-bd); box-shadow:var(--shadow-lg); touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:ew-resize; background:#0d1019}
+.mj-cmp-sis,.mj-cmp-plan{position:absolute; inset:0}
+.mj-cmp-plan{clip-path:inset(0 calc(100% - var(--p)) 0 0); background:#fff; color:#222; font-family:Calibri,"Segoe UI",Arial,sans-serif; display:flex; flex-direction:column}
+.cp-top{background:#1D6F42; color:#fff; display:flex; align-items:center; gap:14px; padding:9px 14px; font-size:13px; white-space:nowrap; overflow:hidden}
+.cp-top span{font-size:11.5px; opacity:.8; overflow:hidden; text-overflow:ellipsis}
+.cp-fx{display:flex; align-items:center; gap:10px; border-bottom:1px solid #d6d6d6; padding:5px 12px; font-family:Consolas,monospace; font-size:12px; color:#444; white-space:nowrap; overflow:hidden}
+.cp-fx i{font-style:italic; color:#777; border-right:1px solid #d6d6d6; padding-right:10px}
+.cp-grade{flex:1; overflow:hidden; font-size:13px}
+.cp-l{display:grid; grid-template-columns:30px 62px 104px 84px 80px 78px 104px repeat(3,minmax(60px,1fr)); border-bottom:1px solid #e1e1e1}
+.cp-l>span{padding:7px 8px; border-right:1px solid #e1e1e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.cp-l>span:first-child{background:#f3f3f3; color:#777; text-align:center; font-size:11.5px}
+.cp-h>span{background:#f3f3f3; color:#666; text-align:center; font-size:11.5px; padding:4px}
+.cp-l:nth-child(2)>span:not(:first-child){font-weight:700; background:#fafafa}
+.cp-l .am{background:#FFF2A8!important}
+.cp-l .vm{background:#FFD3CF!important; color:#a1261b; font-weight:700}
+.cp-nota{position:absolute; left:min(31%,330px); bottom:52px; transform:rotate(-4deg); background:#FFE680; color:#5b4a00; font-family:"Segoe Print","Comic Sans MS",cursive; font-size:14px; padding:12px 16px 16px; box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.cp-abas{display:flex; gap:2px; background:#f3f3f3; border-top:1px solid #d6d6d6; padding:0 10px; font-size:12px}
+.cp-abas span{padding:6px 12px; color:#555; white-space:nowrap}
+.cp-abas .on{background:#fff; color:#1D6F42; font-weight:700; border-bottom:2px solid #1D6F42}
+.mj-cmp-sis{background:radial-gradient(80% 90% at 85% 0%, rgba(34,231,206,.08), transparent 60%), #0d1019; color:#e9edf7; padding:18px 20px; display:flex; flex-direction:column; gap:14px; font-family:var(--f-body,Manrope),sans-serif}
+.cs-top{display:flex; justify-content:space-between; align-items:center}
+.cs-top b{font-size:15px}
+.cs-top span{font-family:var(--f-mono); font-size:11px; color:#46d69c; display:flex; align-items:center; gap:7px}
+.cs-top span::before{content:""; width:7px; height:7px; border-radius:50%; background:#46d69c; box-shadow:0 0 0 3px rgba(70,214,156,.18)}
+.cs-corpo{flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:14px; min-height:0}
+.cs-kpis{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-content:start}
+.cs-kpis>div{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:11px 13px; min-width:0}
+.cs-kpis small{display:block; font-size:11px; color:#97a0b5; text-transform:uppercase; letter-spacing:.06em; font-weight:700}
+.cs-kpis strong{display:block; font-size:19px; margin-top:5px; white-space:nowrap}
+.cs-kpis em{display:inline-block; margin-top:6px; font-style:normal; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px}
+.cs-kpis em.v{background:rgba(70,214,156,.14); color:#5fe0aa}
+.cs-kpis em.a{background:rgba(245,165,36,.14); color:#f5b94a}
+.cs-lista{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.cs-lista li{display:flex; gap:11px; align-items:center; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); border-radius:11px; padding:9px 12px; font-size:12.5px; color:#97a0b5}
+.cs-lista b{display:block; color:#e9edf7; font-size:13.5px; font-weight:700; margin-bottom:1px}
+.cs-lista i{width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-weight:800; font-size:12px; background:rgba(70,214,156,.15); color:#5fe0aa; flex:none}
+.cs-lista li.cs-al i{background:rgba(245,165,36,.16); color:#f5b94a}
+.mj-cmp-box::before{content:""; position:absolute; top:0; bottom:0; left:var(--p); width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.15); z-index:3; pointer-events:none}
+.mj-cmp-knob{position:absolute; top:50%; left:var(--p); z-index:4; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; border:0; background:#fff; color:#0d1019; display:flex; align-items:center; justify-content:center; gap:2px; font-size:20px; font-weight:700; box-shadow:0 8px 24px rgba(0,0,0,.35); cursor:ew-resize}
+.mj-cmp-knob i{font-style:normal; line-height:1}
+.mj-cmp-knob:focus-visible{outline:3px solid var(--cyan,#22E7CE); outline-offset:3px}
+.mj-cmp-leg{display:flex; justify-content:space-between; gap:12px; margin-top:12px; font-family:var(--f-mono); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft)}
+.mj-cmp-leg .r{color:var(--cyan-txt,var(--cyan,#22E7CE))}
+@media (max-width:760px){
+  .mj-cmp-box{height:400px}
+  .cp-x,.cp-v{display:none!important}
+  .cp-l{grid-template-columns:22px 46px minmax(0,1fr) 62px 52px; font-size:11.5px}
+  .cp-l>span{padding:6px 5px}
+  .mj-cmp-box .cp-grade{width:72%}
+  .cs-corpo{grid-template-columns:minmax(0,.8fr) minmax(0,1fr); gap:8px}
+  .cs-kpis{grid-template-columns:1fr; gap:6px}
+  .cs-kpis>div{padding:8px 9px}
+  .cs-kpis small{font-size:9.5px}
+  .cs-kpis strong{font-size:14px}
+  .cs-kpis em{font-size:9.5px; padding:2px 6px}
+  .cs-kpis>div:nth-child(n+3){display:none}
+  .cs-lista{gap:6px}
+  .cs-lista li{padding:7px 8px; gap:7px; font-size:10.5px}
+  .cs-lista b{font-size:11.5px}
+  .cs-lista i{width:20px; height:20px; font-size:10px}
+  .cs-top b{font-size:13px}
+  .cp-top span{display:none}
+  .cp-nota{right:5%; bottom:52px; font-size:12px; padding:9px 12px 12px}
+  .mj-cmp-sis{padding:14px; gap:10px}
+}
+</style>
 </head>
 <body>
 
@@ -1124,7 +1211,6 @@ svg.sb-viz{height:118px}
       <span class="brand-tx"><b>MAJEX</b><small>DIGITAL SOLUTIONS</small></span>
     </a>
     <nav class="nav-links" aria-label="Seções">
-      <a href="#modelos">Modelos</a>
       <a href="#portfolio">Portfólio</a>
       <a href="#sistemas">Sistemas</a>
       <a href="#segmentos">Segmentos</a>
@@ -1169,7 +1255,7 @@ svg.sb-viz{height:118px}
     <div class="h2-row">
       <p class="h2-sub" id="h2Sub">Sites rápidos e bonitos que vendem, e sistemas sob medida que tiram o trabalho repetitivo da sua equipe: WhatsApp automático, estoque, financeiro, orçamentos em 3D. De salão a indústria.</p>
       <div class="h2-cta" id="h2Cta">
-        <a class="btn btn-primary mag" href="#modelos">Ver modelos ao vivo</a>
+        <a class="btn btn-primary mag" href="#portfolio">Ver trabalhos</a>
         <a class="btn btn-wa mag" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Quero meu projeto</a>
       </div>
     </div>
@@ -1193,53 +1279,17 @@ svg.sb-viz{height:118px}
   </div>
 </section>
 
-<!-- ============ SHOWROOM v2 ============ -->
-<section class="sr2" id="modelos">
-  <div class="sr2-pin">
-    <div class="wrap sr2-grid">
-      <div class="sr2-left">
-        <span class="hud">[ 02 ]&nbsp;&nbsp;Sites ao vivo</span>
-        <h2 class="sr2-h">Não é print.<br>É o site de verdade, rodando aqui.</h2>
-        <ol class="sr2-steps" id="srSteps">
-          <li class="on" data-i="0"><span class="sr2-n">01</span><div><b>Imobiliária Kiesel</b><small>Imobiliária · domínio próprio</small><p>Filme de drone da cidade na capa, catálogo com filtros, página para cada imóvel, simulador de financiamento e painel para a equipe cadastrar sozinha.</p></div></li>
-          <li class="" data-i="1"><span class="sr2-n">02</span><div><b>Grupo Larssen</b><small>Indústria madeireira · 5 empresas</small><p>Cinco empresas num site só, catálogo de produtos com painel, romaneio de pedido no WhatsApp e o endereço antigo migrado sem perder o Google.</p></div></li>
-          <li class="" data-i="2"><span class="sr2-n">03</span><div><b>Khaus Brindes</b><small>Brindes · integração com fornecedor</small><p>Mais de 3.000 produtos com estoque do fornecedor por integração, simulador da logo no produto, preço por quantidade e orçamento pronto no WhatsApp.</p></div></li>
-          <li class="" data-i="3"><span class="sr2-n">04</span><div><b>Sua Revenda</b><small>Modelo · revenda de veículos</small><p>Tipografia condensada, vitrine de destaques e senso de urgência. Estoque com fotos, busca pela parcela, comparador, simulador e WhatsApp em cada carro.</p></div></li>
-          <li class="" data-i="4"><span class="sr2-n">05</span><div><b>Sua Loja</b><small>Modelo · revenda, tema claro</small><p>As mesmas funções com outra personalidade: clara, arredondada, próxima. Prova de que o mesmo sistema vira dois sites completamente diferentes.</p></div></li>
-          <li class="" data-i="5"><span class="sr2-n">06</span><div><b>Lancheria do Bairro</b><small>Modelo · pedido no WhatsApp</small><p>Cardápio pra celular com personalização por item, sugestão de bebida e batata, cupom, taxa por bairro e pagamento. O pedido chega pronto no WhatsApp do dono.</p></div></li>
-        </ol>
-        <div class="sr2-actions">
-          <a class="btn btn-primary mag" id="srOpen" href="https://www.imobiliariakiesel.com.br/" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
-          <button class="btn btn-ghost mag" id="srLive" type="button">Ver o site ao vivo ↗</button>
-        </div>
-        <div class="sr2-prog" aria-hidden="true"><i id="srProg"></i></div>
-      </div>
-      <div class="sr2-right">
-        <div class="sr-shell sr2-shell">
-          <div class="sr-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
-            <span class="sr-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="srUrl">imobiliariakiesel.com.br</span></span>
-            <span class="sr-live">LIVE</span></div>
-          <div class="sr-screen sr2-screen" id="srScreen">
-            <img class="sr2-img on" data-i="0" alt="Imobiliária Kiesel, versão computador" src="img/vivo-kiesel-desk-1280.webp" srcset="img/vivo-kiesel-desk-1280.webp 1280w, img/vivo-kiesel-desk-2560.webp 2560w" width="1280" height="800" sizes="(max-width:760px) 92vw, 660px" loading="lazy" decoding="async">
-            <img class="sr2-img" data-i="1" alt="Grupo Larssen, versão computador" src="img/vivo-larssen-desk-1280.webp" srcset="img/vivo-larssen-desk-1280.webp 1280w, img/vivo-larssen-desk-2560.webp 2560w" width="1280" height="800" sizes="(max-width:760px) 92vw, 660px" loading="lazy" decoding="async">
-            <img class="sr2-img" data-i="2" alt="Khaus Brindes, versão computador" src="img/vivo-khaus-desk-1280.webp" srcset="img/vivo-khaus-desk-1280.webp 1280w, img/vivo-khaus-desk-2560.webp 2560w" width="1280" height="800" sizes="(max-width:760px) 92vw, 660px" loading="lazy" decoding="async">
-            <img class="sr2-img" data-i="3" alt="Sua Revenda, versão computador" src="img/shot-1-1280.webp" srcset="img/shot-1-640.webp 640w, img/shot-1-1280.webp 1280w" width="1400" height="875" sizes="(max-width:760px) 92vw, 660px" loading="lazy" decoding="async">
-            <img class="sr2-img" data-i="4" alt="Sua Loja, versão computador" src="img/shot-2-1280.webp" srcset="img/shot-2-640.webp 640w, img/shot-2-1280.webp 1280w" width="1400" height="875" sizes="(max-width:760px) 92vw, 660px" loading="lazy" decoding="async">
-            <img class="sr2-img" data-i="5" alt="Lancheria do Bairro, versão computador" src="img/shot-3-1280.webp" srcset="img/shot-3-640.webp 640w, img/shot-3-1280.webp 1280w" width="1400" height="875" sizes="(max-width:760px) 92vw, 660px" loading="lazy" decoding="async">
-            <div class="sr-hud"><i></i><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <div class="sr2-phone"><div class="sr-pshell"><div class="sr-pscreen" id="srPscreen"><div class="sr-notch"></div>
-          <img class="sr2-img on" data-i="0" alt="" src="img/vivo-kiesel-cel-360.webp" srcset="img/vivo-kiesel-cel-360.webp 360w, img/vivo-kiesel-cel-600.webp 600w, img/vivo-kiesel-cel-780.webp 780w" sizes="(max-width:760px) 66vw, 170px" width="600" height="1298" loading="lazy" decoding="async">
-          <img class="sr2-img" data-i="1" alt="" src="img/vivo-larssen-cel-360.webp" srcset="img/vivo-larssen-cel-360.webp 360w, img/vivo-larssen-cel-600.webp 600w, img/vivo-larssen-cel-780.webp 780w" sizes="(max-width:760px) 66vw, 170px" width="600" height="1298" loading="lazy" decoding="async">
-          <img class="sr2-img" data-i="2" alt="" src="img/vivo-khaus-cel-360.webp" srcset="img/vivo-khaus-cel-360.webp 360w, img/vivo-khaus-cel-600.webp 600w, img/vivo-khaus-cel-780.webp 780w" sizes="(max-width:760px) 66vw, 170px" width="600" height="1298" loading="lazy" decoding="async">
-          <img class="sr2-img" data-i="3" alt="" src="img/shot-5-320.webp" srcset="img/shot-5-320.webp 320w" sizes="(max-width:760px) 66vw, 170px" width="600" height="1298" loading="lazy" decoding="async">
-          <img class="sr2-img" data-i="4" alt="" src="img/shot-6-360.webp" srcset="img/shot-6-360.webp 360w, img/shot-6-600.webp 600w" sizes="(max-width:760px) 66vw, 170px" width="600" height="1298" loading="lazy" decoding="async">
-          <img class="sr2-img" data-i="5" alt="" src="img/shot-7-360.webp" srcset="img/shot-7-360.webp 360w, img/shot-7-600.webp 600w" sizes="(max-width:760px) 66vw, 170px" width="600" height="1298" loading="lazy" decoding="async">
-        </div></div></div>
-      </div>
-    </div>
-    <button class="sr2-more" id="srMore" type="button">Continue rolando<i></i></button>
+
+<section class="mj-quem" aria-label="Empresas atendidas">
+  <div class="wrap">
+    <span class="mj-quem-t">Empresas que já trabalham com a MAJEX</span>
+    <ul class="mj-quem-l">
+      <li><b>Imobiliária Kiesel</b><span>Imobiliária</span></li>
+      <li><b>Grupo Larssen</b><span>Indústria madeireira</span></li>
+      <li><b>Khaus Brindes</b><span>Brindes corporativos</span></li>
+      <li><b>Schlosser Personalizados</b><span>Gráfica rápida</span></li>
+      <li><b>Metal Forte</b><span>Estruturas metálicas</span></li>
+    </ul>
   </div>
 </section>
 
@@ -1322,9 +1372,9 @@ svg.sb-viz{height:118px}
         <div class="pf4-media">
           <a class="pf4-shell" href="https://veiculomodel2.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <span class="pf4-bar"><i></i><i></i><i></i><b>veiculomodel2.vercel.app</b><em>live</em></span>
-            <span class="pf4-screen" data-full="revenda" data-fh="6274"><img data-shot="dark:desk" alt="Sua Revenda, versão computador" loading="lazy" decoding="async"></span>
+            <span class="pf4-screen" data-full="revenda" data-fh="6274"><img src="img/shot-1-1280.webp" srcset="img/shot-1-640.webp 640w, img/shot-1-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1400" height="875" alt="Sua Revenda, versão computador" loading="lazy" decoding="async"></span>
           </a>
-          <span class="pf4-phone"><img data-shot="dark:phone" alt="" loading="lazy" decoding="async"></span>
+          <span class="pf4-phone"><img src="img/shot-5-320.webp" srcset="img/shot-5-320.webp 320w" sizes="(max-width:1023px) 175px, 135px" alt="" loading="lazy" decoding="async"></span>
         </div>
         <div class="pf4-info">
           <span class="hud">05 — Revenda de veículos · tema escuro</span>
@@ -1338,9 +1388,9 @@ svg.sb-viz{height:118px}
         <div class="pf4-media">
           <a class="pf4-shell" href="https://veiculomodel1.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <span class="pf4-bar"><i></i><i></i><i></i><b>veiculomodel1.vercel.app</b><em>live</em></span>
-            <span class="pf4-screen" data-full="loja" data-fh="6113"><img data-shot="light:desk" alt="Sua Loja, versão computador" loading="lazy" decoding="async"></span>
+            <span class="pf4-screen" data-full="loja" data-fh="6113"><img src="img/shot-2-1280.webp" srcset="img/shot-2-640.webp 640w, img/shot-2-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1400" height="875" alt="Sua Loja, versão computador" loading="lazy" decoding="async"></span>
           </a>
-          <span class="pf4-phone"><img data-shot="light:phone" alt="" loading="lazy" decoding="async"></span>
+          <span class="pf4-phone"><img src="img/shot-6-360.webp" srcset="img/shot-6-360.webp 360w, img/shot-6-600.webp 600w" sizes="(max-width:1023px) 175px, 135px" alt="" loading="lazy" decoding="async"></span>
         </div>
         <div class="pf4-info">
           <span class="hud">06 — Revenda de veículos · tema claro</span>
@@ -1354,9 +1404,9 @@ svg.sb-viz{height:118px}
         <div class="pf4-media">
           <a class="pf4-shell" href="https://restaurante-model-wheat.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
             <span class="pf4-bar"><i></i><i></i><i></i><b>restaurante-model-wheat.vercel.app</b><em>live</em></span>
-            <span class="pf4-screen" data-full="lanche" data-fh="3742"><img data-shot="food:desk" alt="Lancheria do Bairro, versão computador" loading="lazy" decoding="async"></span>
+            <span class="pf4-screen" data-full="lanche" data-fh="3742"><img src="img/shot-3-1280.webp" srcset="img/shot-3-640.webp 640w, img/shot-3-1280.webp 1280w" sizes="(max-width:760px) 92vw, 660px" width="1400" height="875" alt="Lancheria do Bairro, versão computador" loading="lazy" decoding="async"></span>
           </a>
-          <span class="pf4-phone"><img data-shot="food:phone" alt="" loading="lazy" decoding="async"></span>
+          <span class="pf4-phone"><img src="img/shot-7-360.webp" srcset="img/shot-7-360.webp 360w, img/shot-7-600.webp 600w" sizes="(max-width:1023px) 175px, 135px" alt="" loading="lazy" decoding="async"></span>
         </div>
         <div class="pf4-info">
           <span class="hud">07 — Restaurantes e lancherias</span>
@@ -1456,6 +1506,61 @@ svg.sb-viz{height:118px}
           <a class="btn btn-wa mag" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.04c-.24.69-1.42 1.32-1.96 1.4-.5.08-1.14.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.93-1.27-4.85-4.22-5-4.42-.15-.2-1.2-1.59-1.2-3.04s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.01.96.3.15.49.22.57.34.07.13.07.71-.17 1.4Z"/></svg>Quero um assim</a>
         </div>
       </article>
+      <article class="pf4-case" style="--acc:#7C93FF">
+        <div class="pf4-media">
+          <span class="pf4-shell">
+            <span class="pf4-bar"><i></i><i></i><i></i><b>conferência fiscal</b><em class="sis-em">sistema</em></span>
+            <span class="pf4-screen"><img src="img/sis-fiscal-1280.webp" srcset="img/sis-fiscal-1280.webp 1280w, img/sis-fiscal-2560.webp 2560w" sizes="(max-width:760px) 92vw, 660px" width="1280" height="800" alt="Conferência fiscal: SPED cruzado com os XMLs das notas, divergências por campo e simulação da CBS e do IBS" loading="lazy" decoding="async"></span>
+          </span>
+        </div>
+        <div class="pf4-info">
+          <span class="hud">S5 — Fiscal e tributário · conferência automática</span>
+          <h3>O fiscal conferido nota por nota, antes de entregar</h3>
+          <p>Para escritórios de contabilidade e empresas com setor fiscal. O sistema lê os XMLs das notas, cruza com o SPED e aponta cada diferença de CFOP, CST, NCM, base e imposto antes da entrega. E já calcula a CBS e o IBS da Reforma Tributária com a mesma regra da calculadora oficial da Receita, conferida em 16.006 casos.</p>
+          <ul class="pf4-feats"><li>SPED × XML</li><li>CFOP, CST e NCM</li><li>ICMS e ST</li><li>CBS e IBS da Reforma</li><li>Relatório em PDF e Excel</li></ul>
+          <a class="btn btn-wa mag" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.04c-.24.69-1.42 1.32-1.96 1.4-.5.08-1.14.11-1.83-.11-.42-.13-.97-.31-1.67-.61-2.93-1.27-4.85-4.22-5-4.42-.15-.2-1.2-1.59-1.2-3.04s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.01.96.3.15.49.22.57.34.07.13.07.71-.17 1.4Z"/></svg>Quero um assim</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="mj-cmp" id="mjCmp">
+      <div class="mj-cmp-head"><span class="hud">Arraste e compare</span><h3>A mesma rotina, na planilha e no sistema.</h3></div>
+      <div class="mj-cmp-box" style="--p:50%">
+        <div class="mj-cmp-sis">
+          <div class="cs-top"><b>Painel · hoje</b><span>tudo atualizado agora</span></div>
+          <div class="cs-corpo"><div class="cs-kpis">
+            <div><small>A receber hoje</small><strong>R$ 21.870,00</strong><em class="v">pedido 4821</em></div>
+            <div><small>A pagar hoje</small><strong>R$ 3.482,90</strong><em class="a">energia elétrica</em></div>
+            <div><small>Estoque baixo</small><strong>3 itens</strong><em class="a">pedido sugerido</em></div>
+            <div><small>Avisos enviados</small><strong>14</strong><em class="v">no WhatsApp</em></div>
+          </div>
+          <ul class="cs-lista">
+            <li><i>✓</i><span><b>Boleto do fornecedor de embalagens</b>vence amanhã · aviso enviado</span></li>
+            <li><i>✓</i><span><b>Pedido 4821 recebido</b>baixa automática no financeiro</span></li>
+            <li><i>✓</i><span><b>Folha de novembro</b>lançada pelo módulo Pessoal</span></li>
+            <li class="cs-al"><i>!</i><span><b>Copo 473 ml abaixo do mínimo</b>compra sugerida: 200 un</span></li>
+          </ul></div>
+        </div>
+        <div class="mj-cmp-plan">
+          <div class="cp-top"><b>CONTROLE_GERAL_FINAL_v3 (2).xlsx</b><span>Somente leitura · outra pessoa está editando</span></div>
+          <div class="cp-fx"><i>fx</i><span>=SOMA(D4:D19)+D22-'Aba antiga'!F8</span></div>
+          <div class="cp-grade">
+            <div class="cp-l cp-h"><span></span><span>A</span><span>B</span><span class="cp-x">C</span><span>D</span><span>E</span><span class="cp-x">F</span><span class="cp-v">G</span><span class="cp-v">H</span><span class="cp-v">I</span></div>
+            <div class="cp-l"><span>1</span><span>Data</span><span>Quem</span><span class="cp-x">O quê</span><span>Valor</span><span>Pago?</span><span class="cp-x">Obs</span><span class="cp-v"></span><span class="cp-v"></span><span class="cp-v"></span></div>
+            <div class="cp-l"><span>2</span><span>03/10</span><span>Fornec. emb.</span><span class="cp-x">boleto</span><span>12.300</span><span class="am">???</span><span class="cp-x">ver c/ João</span><span class="cp-v"></span><span class="cp-v"></span><span class="cp-v"></span></div>
+            <div class="cp-l"><span>3</span><span>3/10/26</span><span>ENERGIA</span><span class="cp-x">conta luz</span><span>3482,9</span><span>sim</span><span class="cp-x"></span><span class="cp-v"></span><span class="cp-v"></span><span class="cp-v"></span></div>
+            <div class="cp-l"><span>4</span><span>05-10</span><span>cliente atacado</span><span class="cp-x">pedido 4821</span><span class="vm">#REF!</span><span></span><span class="cp-x">NÃO APAGAR</span><span class="cp-v"></span><span class="cp-v"></span><span class="cp-v"></span></div>
+            <div class="cp-l"><span>5</span><span class="am">??</span><span>Folha</span><span class="cp-x"></span><span>58.940,22</span><span>acho q sim</span><span class="cp-x">conferir</span><span class="cp-v"></span><span class="cp-v"></span><span class="cp-v"></span></div>
+            <div class="cp-l"><span>6</span><span>07/10</span><span>Fornec. emb.</span><span class="cp-x">boleto</span><span>12.300</span><span></span><span class="cp-x vm">DUPLICADO?</span><span class="cp-v"></span><span class="cp-v"></span><span class="cp-v"></span></div>
+            <div class="cp-l"><span>7</span><span>10/10</span><span>copo 473</span><span class="cp-x">estoque</span><span class="am">12 un?</span><span></span><span class="cp-x">contar de novo</span><span class="cp-v"></span><span class="cp-v"></span><span class="cp-v"></span></div>
+            <div class="cp-l"><span>8</span><span></span><span></span><span class="cp-x"></span><span></span><span></span><span class="cp-x"></span><span class="cp-v"></span><span class="cp-v"></span><span class="cp-v"></span></div>
+          </div>
+          <div class="cp-nota">Não mexer nessa aba!!</div>
+          <div class="cp-abas"><span>Planilha1</span><span class="on">FINAL</span><span>FINAL (2)</span><span>não usar</span></div>
+        </div>
+        <button type="button" class="mj-cmp-knob" role="slider" aria-label="Arraste para comparar a planilha com o sistema" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i>‹</i><i>›</i></button>
+      </div>
+      <div class="mj-cmp-leg"><span>← Hoje · planilha</span><span class="r">Com sistema →</span></div>
     </div>
 
     <div class="sis-vs" id="sisVs">
@@ -2001,7 +2106,7 @@ svg.sb-viz{height:118px}
 
   /* ---- showroom v2 ---- */
   var M=[{"name":"Imobiliária Kiesel","url":"https://www.imobiliariakiesel.com.br/","host":"imobiliariakiesel.com.br","accent":"#1F6FB8","embed":false},{"name":"Grupo Larssen","url":"https://grupolarssen.com.br/","host":"grupolarssen.com.br","accent":"#54763A","embed":false},{"name":"Khaus Brindes","url":"https://khausbrindes.com.br/","host":"khausbrindes.com.br","accent":"#0F8F66","embed":false},{"name":"Sua Revenda","url":"https://veiculomodel2.vercel.app/","host":"veiculomodel2.vercel.app","accent":"#e0342c","embed":true},{"name":"Sua Loja","url":"https://veiculomodel1.vercel.app/","host":"veiculomodel1.vercel.app","accent":"#f59e0b","embed":true},{"name":"Lancheria do Bairro","url":"https://restaurante-model-wheat.vercel.app/","host":"restaurante-model-wheat.vercel.app","accent":"#FF5A1F","embed":true}];
-  var sec=$('#modelos'), steps=$$('#srSteps li'), imgs=$$('.sr2-img'), curI=0, frame=null, live=false;
+  var sec=$('#modelos'); if(!sec) return; var steps=$$('#srSteps li'), imgs=$$('.sr2-img'), curI=0, frame=null, live=false;
   function setModel(i){
     if(i===curI && imgs[0].classList.contains('on')===(i===0)) {}
     curI=i; var x=M[i];
@@ -2048,7 +2153,7 @@ window.mjFatia=(function(){ var fila=[], rodando=false;
     aoEntrar(el, gsap.from($$('.wi',el),{yPercent:112, duration:.95, ease:'expo.out', stagger:.035, paused:true}));
   }
   /* numeração + títulos das seções */
-  var n=3;
+  var n=2;
   $$('.sec-head').forEach(function(h){ mjFatia(function(){
     if(h.closest('#modelos')) return;
     var eb=h.querySelector('.eyebrow'), txt=eb? eb.textContent.replace(/^\/\/\s*/,'').trim() : '';
@@ -2464,6 +2569,31 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(e){visivel
     prox.addEventListener('click',function(){ lista.scrollTo({left:(atual()+1)*passo(),behavior:'smooth'}); });
     marca(); if(mq.addEventListener) mq.addEventListener('change',marca);
   });
+})();
+</script>
+<script>
+/* ===== MJ-DEZ2 JS ===== */
+(function(){
+  var box=document.querySelector('.mj-cmp-box'); if(!box) return;
+  var knob=box.querySelector('.mj-cmp-knob'), p=50, arr=false, anim=0, mexeu=false;
+  function set(v){ p=Math.max(2,Math.min(98,v)); box.style.setProperty('--p',p+'%'); knob.setAttribute('aria-valuenow',Math.round(p)); }
+  function pos(e){ var r=box.getBoundingClientRect(); set((e.clientX-r.left)/r.width*100); }
+  function para(){ mexeu=true; if(anim){ cancelAnimationFrame(anim); anim=0; } }
+  box.addEventListener('pointerdown',function(e){ arr=true; para(); try{ box.setPointerCapture(e.pointerId); }catch(_){} pos(e); });
+  box.addEventListener('pointermove',function(e){ if(arr) pos(e); });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ box.addEventListener(t,function(){ arr=false; }); });
+  knob.addEventListener('keydown',function(e){ var k=e.key, d=e.shiftKey?10:4;
+    if(k==='ArrowLeft'||k==='ArrowDown'){ para(); set(p-d); e.preventDefault(); }
+    else if(k==='ArrowRight'||k==='ArrowUp'){ para(); set(p+d); e.preventDefault(); }
+    else if(k==='Home'){ para(); set(2); e.preventDefault(); } else if(k==='End'){ para(); set(98); e.preventDefault(); } });
+  /* ao aparecer, mexe sozinho uma vez para mostrar que dá para arrastar */
+  var passos=[[0,50],[1000,80],[2100,22],[3000,50]];
+  function suave(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+  function dica(){ var t0=performance.now(); (function f(now){ if(mexeu) return; var t=now-t0, i=1; while(i<passos.length-1 && t>passos[i][0]) i++;
+      var a=passos[i-1], b=passos[i]; var k=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0]))); set(a[1]+(b[1]-a[1])*suave(k));
+      if(t<passos[passos.length-1][0]) anim=requestAnimationFrame(f); else anim=0; })(t0); }
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); setTimeout(dica,400); } },{threshold:.55}); io.observe(box); }
+  set(50);
 })();
 </script>
 </body>
