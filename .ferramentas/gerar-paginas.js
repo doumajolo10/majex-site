@@ -172,6 +172,45 @@ const PAGINAS = [
     ],
   },
   {
+    slug: "sistemas-para-contabilidade",
+    recTit: "Menos conferência na mão, menos erro na entrega.",
+    passosTit: "Da conversa ao sistema rodando em 4 passos.",
+    passos: [
+      ["Conversa", "A gente entende a rotina do escritório: quantas empresas, quais regimes e onde a conferência mais pesa hoje."],
+      ["Teste com um mês real", "Rodamos a conferência em um mês já entregue, para você comparar com o que a equipe encontrou na mão."],
+      ["Ajustes e integração", "Ligamos ao sistema contábil e ajustamos as regras ao jeito do escritório."],
+      ["Na rotina do mês", "A conferência entra no fechamento, e seguimos à disposição para regras novas e mudanças da Reforma."],
+    ],
+    menu: "Contabilidade e fiscal",
+    title: "Conferência SPED × XML e cálculo da CBS e do IBS para contabilidade | MAJEX",
+    desc: "Sistema para escritórios de contabilidade e setores fiscais: conferência do SPED com os XMLs das notas item por item, apuração conferida, cálculo da CBS e do IBS da Reforma Tributária e integração com o sistema contábil.",
+    kicker: "Contabilidade · fiscal · Reforma Tributária",
+    h1: "O fiscal conferido nota por nota, antes de entregar.",
+    lead: "Para escritórios de contabilidade e empresas com setor fiscal. O sistema lê os XMLs das notas, cruza com o SPED e aponta cada diferença de CFOP, CST, NCM, base e imposto antes da entrega. E já calcula a CBS e o IBS da Reforma Tributária com a mesma regra da calculadora oficial da Receita.",
+    msg: "Olá MAJEX! Vi a página de sistemas para contabilidade e quero conversar sobre a conferência fiscal.",
+    hero: { desk: "img/sis-fiscal-1280.webp", deskSet: "img/sis-fiscal-1280.webp 1280w, img/sis-fiscal-2560.webp 2560w", cel: null, host: "conferência fiscal", alt: "Tela de conferência fiscal: SPED cruzado com os XMLs das notas e simulação da CBS e do IBS" },
+    recursos: [
+      ["Conferência SPED × XML", "O sistema baixa o XML de cada chave que está no SPED e confere item por item: CFOP, CST, NCM, base, alíquota e valor do imposto."],
+      ["Apuração conferida", "ICMS próprio e ICMS-ST recalculados a partir das notas e comparados com o que foi declarado, ajustes incluídos."],
+      ["CBS e IBS da Reforma", "Cálculo com a mesma regra da calculadora oficial da Receita, que é de código aberto, conferido em 16.006 casos com resultado igual."],
+      ["Integração com o sistema contábil", "Leitura dos dados de sistemas como Domínio e Questor, para não digitar a mesma informação duas vezes."],
+      ["Relatório pronto para revisar", "Divergências por nota e por item, ordenadas pelo valor, em PDF e Excel, antes de transmitir."],
+      ["Rotinas que rodam sozinhas", "Baixa de notas, conferências e lembretes de prazo automáticos, com aviso quando algo sai do padrão."],
+    ],
+    casos: [
+      { nome: "Conferência SPED × XML", tag: "Fiscal · auditoria", txt: "Cada nota do mês conferida contra o SPED: o que bate fica de lado e o que diverge aparece com o campo, o valor declarado e o valor da nota. A revisão começa pelo que pesa mais no imposto.", url: null, img: "img/sis-fiscal-1280.webp", set: "img/sis-fiscal-1280.webp 1280w, img/sis-fiscal-2560.webp 2560w" },
+      { nome: "Gestão por módulos", tag: "Para o escritório e para os clientes", txt: "Financeiro, estoque e pessoal no mesmo sistema, com avisos de vencimento e relatórios. Serve para organizar o próprio escritório ou para oferecer aos clientes que ainda vivem de planilha.", url: null, img: "img/sis-erp-fin-1280.webp", set: "img/sis-erp-fin-1280.webp 1280w, img/sis-erp-fin-2560.webp 2560w" },
+    ],
+    notaCasos: "Telas de exemplo, sem dados de clientes.",
+    faq: [
+      ["Funciona com o sistema que o escritório já usa?", "Na maioria dos casos, sim. O SPED e os XMLs seguem o padrão nacional, e o sistema pode se integrar a sistemas contábeis como Domínio e Questor para puxar dados sem digitar de novo."],
+      ["Os arquivos dos clientes saem do escritório?", "Não precisam sair. O sistema pode rodar no computador ou no servidor do próprio escritório. Quando roda na nuvem, o acesso é por usuário e senha de cada pessoa."],
+      ["Já calcula a CBS e o IBS?", "Sim. O cálculo segue a regra da calculadora oficial da Receita, que é de código aberto, e foi conferido em 16.006 casos com o mesmo resultado. Quando a regra muda, o cálculo é atualizado."],
+      ["Dá para começar só com a conferência?", "Dá. A conferência SPED × XML costuma ser o primeiro passo, e as outras rotinas entram depois, quando fizer sentido."],
+      ["Quanto custa?", "Depende do volume de empresas e de notas. A gente conversa, entende a rotina do escritório e manda uma proposta com escopo, prazo e valor fechados antes de começar."],
+    ],
+  },
+  {
     slug: "criacao-de-sites-santa-rosa-rs",
     menu: "Santa Rosa e região",
     title: "Criação de sites em Santa Rosa e no noroeste do RS | MAJEX",
@@ -213,6 +252,7 @@ const OG = {
   "cardapio-digital-com-pedido-no-whatsapp": { titulo: "Cardápio digital com pedido no WhatsApp", frase: "Sem app e sem comissão por pedido.", kicker: "Lancheria · restaurante", desk: "img/shot-3-1280.webp", cel: "img/shot-7-360.webp" },
   "site-com-catalogo-e-orcamento-no-whatsapp": { titulo: "Catálogo e orçamento no WhatsApp", frase: "Preço por quantidade, painel e integração com fornecedor.", kicker: "Loja · indústria · brindes", desk: "img/khaus-desk-1280.webp", cel: "img/khaus-cel-320.webp" },
   "sistemas-sob-medida": { titulo: "Sistemas sob medida", frase: "Financeiro, estoque, pessoal, WhatsApp e orçamentos em 3D.", kicker: "Sistemas · automação", desk: "img/sis-erp-fin-1280.webp", cel: null },
+  "sistemas-para-contabilidade": { titulo: "Sistemas para contabilidade", frase: "Conferência SPED × XML e cálculo da CBS e do IBS.", kicker: "Contabilidade · fiscal", desk: "img/sis-fiscal-1280.webp", cel: null },
   "criacao-de-sites-santa-rosa-rs": { titulo: "Sites em Santa Rosa e região", frase: "Sites e sistemas para empresas do noroeste do RS.", kicker: "Noroeste do RS", desk: "img/larssen-desk-1280.webp", cel: "img/kiesel-cel-320.webp" },
 };
 
@@ -348,7 +388,7 @@ function pagina(P) {
   <section class="sec">
     <div class="wrap">
       <p class="rotulo">O que vem no projeto</p>
-      <h2>Feito para vender, não só para enfeitar.</h2>
+      <h2>${P.recTit || "Feito para vender, não só para enfeitar."}</h2>
       <div class="grade">
         ${P.recursos.map(([t, d]) => `<article class="item">${ICONE}<h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("\n        ")}
       </div>
@@ -381,9 +421,9 @@ ${P.cidades ? `
   <section class="sec">
     <div class="wrap">
       <p class="rotulo">Como funciona</p>
-      <h2>Da conversa ao ar em 4 passos.</h2>
+      <h2>${P.passosTit || "Da conversa ao ar em 4 passos."}</h2>
       <ol class="passos">
-        ${PASSOS.map(([t, d], i) => `<li><span>0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join("\n        ")}
+        ${(P.passos || PASSOS).map(([t, d], i) => `<li><span>0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join("\n        ")}
       </ol>
     </div>
   </section>
@@ -429,7 +469,7 @@ const FONTES = fs.readFileSync(path.join(RAIZ, "index.html"), "utf8").match(/@fo
 fs.mkdirSync(path.join(RAIZ, "css"), { recursive: true });
 fs.writeFileSync(path.join(RAIZ, "css", "paginas.css"), FONTES.join("\n") + "\n" + fs.readFileSync(path.join(__dirname, "paginas-base.css"), "utf8"));
 // sitemap: página inicial + as páginas geradas
-const urls = [`${SITE}/`].concat(PAGINAS.map((P) => `${SITE}/${P.slug}/`));
+const urls = [`${SITE}/`].concat(PAGINAS.map((P) => `${SITE}/${P.slug}/`), [`${SITE}/en/`]); // /en/ é gerado por majex-portfolio-en/build-en.js
 fs.writeFileSync(path.join(RAIZ, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + urls.map((u, i) => `  <url><loc>${u}</loc><lastmod>${HOJE}</lastmod><priority>${i ? "0.8" : "1.0"}</priority></url>`).join("\n") + "\n</urlset>\n");
 fs.writeFileSync(path.join(RAIZ, "404.html"), pagina404());
 // lista para o rodapé da página inicial e para as imagens de compartilhamento

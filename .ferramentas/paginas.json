@@ -55,6 +55,17 @@
   }
  },
  {
+  "slug": "sistemas-para-contabilidade",
+  "menu": "Contabilidade e fiscal",
+  "og": {
+   "titulo": "Sistemas para contabilidade",
+   "frase": "Conferência SPED × XML e cálculo da CBS e do IBS.",
+   "kicker": "Contabilidade · fiscal",
+   "desk": "img/sis-fiscal-1280.webp",
+   "cel": null
+  }
+ },
+ {
   "slug": "criacao-de-sites-santa-rosa-rs",
   "menu": "Santa Rosa e região",
   "og": {
