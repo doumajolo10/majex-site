@@ -1156,28 +1156,7 @@ svg.sb-viz{height:118px}
 }
 .mj-saiba{margin-left:10px}
 @media (max-width:420px){.mj-saiba{margin:10px 0 0}}
-/* ===== MJ-ABRE (abertura do portfólio + giro dos produtos) ===== */
-.mj-abre{position:relative; height:250vh; background:var(--bg)}
-.mj-abre-fix{position:sticky; top:0; height:100vh; overflow:hidden; --il:34%; --it:19%; --ir:22px; --is:1.22; --pd:0vw; --po:1; --lo:0}
-.mj-abre-jan{position:absolute; inset:0; clip-path:inset(var(--it) var(--il) var(--it) var(--il) round var(--ir)); background:var(--panel-2)}
-.mj-abre-jan img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30%; transform:scale(var(--is)); transform-origin:50% 45%}
-.mj-abre-p{position:absolute; top:50%; font-family:var(--f-display); font-weight:700; text-transform:uppercase; font-size:clamp(44px,6.6vw,118px); line-height:.9; letter-spacing:-.03em; color:var(--ink); white-space:nowrap; opacity:var(--po); pointer-events:none}
-.mj-abre-a{right:calc(66% + 2vw); transform:translate(calc(var(--pd) * -1),-50%)}
-.mj-abre-b{left:calc(66% + 2vw); transform:translate(var(--pd),-50%)}
-.mj-abre-g{background:linear-gradient(90deg,var(--cyan),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
-.mj-abre-leg{position:absolute; left:3vw; bottom:calc(3.5vh - 10px); display:flex; align-items:baseline; gap:14px; color:var(--ink); text-decoration:none; opacity:var(--lo); pointer-events:none}
-.mj-abre-fix.aberto .mj-abre-leg{pointer-events:auto}
-.mj-abre-leg span{font-family:var(--f-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft)}
-.mj-abre-leg b{font-family:var(--f-display); font-size:16px; font-weight:700; letter-spacing:.01em}
-.mj-abre-leg:hover b{text-decoration:underline; text-underline-offset:5px}
-@media (max-width:760px){
-  .mj-abre{height:200vh}
-  .mj-abre-fix{--il:12%; --it:24%; --ir:18px}
-  .mj-abre-p{font-size:clamp(40px,12.5vw,64px); left:50%; right:auto; top:auto}
-  .mj-abre-a{bottom:calc(76% + 2vh); transform:translate(-50%,calc(var(--pd) * -1))}
-  .mj-abre-b{top:calc(76% + 2vh); transform:translate(-50%,var(--pd))}
-  .mj-abre-leg{left:4vw; bottom:auto; top:calc(5.5vh - 18px); flex-direction:column; gap:4px}
-}
+/* ===== MJ-GIRO (giro 3D dos produtos) ===== */
 @media (min-width:761px){
   #produtos .pf4-case{perspective:1600px}
   #produtos .pf4-media{transform:rotateX(calc(var(--fl,0) * 14deg)) rotateY(calc(var(--fl,0) * -20deg)) translateY(calc(var(--fl,0) * 48px)) scale(calc(1 - var(--fl,0) * .06)); transform-origin:50% 100%; will-change:transform}
@@ -1294,22 +1273,6 @@ svg.sb-viz{height:118px}
   </div>
 </section>
 
-
-<!--MJ-ABRE-->
-<section class="mj-abre" aria-label="Site da Imobiliária Kiesel, no ar">
-  <div class="mj-abre-fix">
-    <div class="mj-abre-jan">
-      <picture>
-        <source media="(max-width:760px)" srcset="img/kiesel-abre-cel.webp">
-        <img src="img/kiesel-abre-1440.webp" srcset="img/kiesel-abre-1440.webp 1440w, img/kiesel-abre-2880.webp 2880w" sizes="100vw" width="2880" height="1800" alt="Página inicial do site da Imobiliária Kiesel" loading="lazy" decoding="async">
-      </picture>
-    </div>
-    <span class="mj-abre-p mj-abre-a" aria-hidden="true">Do zero</span>
-    <span class="mj-abre-p mj-abre-b" aria-hidden="true"><span class="mj-abre-g">ao ar.</span></span>
-    <a class="mj-abre-leg" href="https://www.imobiliariakiesel.com.br/" target="_blank" rel="noopener"><span>01 · Imobiliária Kiesel</span><b>imobiliariakiesel.com.br ↗</b></a>
-  </div>
-</section>
-<!--/MJ-ABRE-->
 
 <!-- ============ PORTFOLIO v4 ============ -->
 <section class="sec pf4" id="portfolio">
@@ -2616,32 +2579,7 @@ if("IntersectionObserver" in window)new IntersectionObserver(function(e){visivel
 })();
 </script>
 <script>
-/* ===== MJ-ABRE JS ===== */
-(function(){
-  var sec=document.querySelector('.mj-abre'); if(!sec) return;
-  var fix=sec.querySelector('.mj-abre-fix'), mq=window.matchMedia('(max-width:760px)'), pend=0, ligado=false;
-  function suave(x){ return (1-Math.cos(Math.PI*x))/2; }
-  function calc(){
-    pend=0;
-    var r=sec.getBoundingClientRect(), vh=window.innerHeight, curso=Math.max(1,(r.height-vh)*.8);
-    var p=Math.min(1,Math.max(0,-r.top/curso)), e=suave(p), cel=mq.matches, st=fix.style;
-    /* começa como uma janela estreita no meio e termina emoldurada, com margem (não vira a tela inteira, para não parecer que saiu do site) */
-    var a=cel?[12,24,18,4,11,16]:[34,19,22,3,7,18], q=1-e;
-    st.setProperty('--il',(a[3]+(a[0]-a[3])*q).toFixed(3)+'%');
-    st.setProperty('--it',(a[4]+(a[1]-a[4])*q).toFixed(3)+'%');
-    st.setProperty('--ir',(a[5]+(a[2]-a[5])*q).toFixed(2)+'px');
-    st.setProperty('--is',(1.22-.22*e).toFixed(4));
-    st.setProperty('--pd',(e*(cel?34:42)).toFixed(2)+(cel?'vh':'vw'));
-    st.setProperty('--po',Math.max(0,1-e*1.7).toFixed(3));
-    st.setProperty('--lo',Math.min(1,Math.max(0,(p-.8)/.2)).toFixed(3));
-    fix.classList.toggle('aberto',p>.92);
-  }
-  function pede(){ if(!pend) pend=requestAnimationFrame(calc); }
-  function liga(on){ if(on===ligado) return; ligado=on; if(on){ window.addEventListener('scroll',pede,{passive:true}); pede(); } else window.removeEventListener('scroll',pede); }
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ liga(es[0].isIntersecting); calc(); }).observe(sec); } else liga(true);
-  window.addEventListener('resize',pede);
-  calc();
-})();
+/* ===== MJ-GIRO JS ===== */
 /* giro 3D dos produtos: --fl vai de 1 (entrando por baixo) a 0 (no meio da tela) */
 (function(){
   var itens=[].slice.call(document.querySelectorAll('#produtos .pf4-case')); if(!itens.length) return;
