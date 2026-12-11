@@ -16,7 +16,61 @@ const PASSOS = [
   ["No ar e suporte", "Publico com domínio e e-mail próprios e sigo à disposição para o que você precisar."],
 ];
 
+const PULSO = "https://pulso.majexsites.com.br";
+const PULSO_UTM = "utm_source=majexsites&utm_medium=pagina&utm_campaign=monitoramento";
+
 const PAGINAS = [
+  {
+    slug: "sistema-de-monitoramento-de-funcionarios",
+    menu: "Monitoramento de equipe",
+    title: "Sistema de monitoramento de funcionários e produtividade | Pulso",
+    desc: "Pulso, o sistema de monitoramento de funcionários da MAJEX: quem está trabalhando agora, tempo produtivo e ocioso, banco de horas e horas por cliente. Sem gravar tela nem teclado, com a LGPD pronta. Teste 14 dias grátis.",
+    kicker: "Pulso · produtividade da equipe · Windows",
+    h1: "Sistema de monitoramento de funcionários: o dia da equipe numa tela só.",
+    lead: "O Pulso é o sistema da MAJEX para acompanhar a produtividade da equipe no computador. O gestor vê quem está trabalhando agora, quanto do tempo foi produtivo, quanto ficou parado, o banco de horas e as horas de cada cliente. Sem gravar tela, teclado ou câmera, e com a política, o termo e o registro de ciência da LGPD prontos.",
+    msg: "Olá MAJEX! Vi a página do Pulso e quero tirar uma dúvida sobre o monitoramento da equipe.",
+    hero: { desk: "img/pulso-desk-1280.webp", deskSet: "img/pulso-desk-1280.webp 1280w, img/pulso-desk-2560.webp 2560w", cel: "img/pulso-cel-780.webp", host: "pulso.majexsites.com.br", alt: "Painel do Pulso: a grade do dia de cada pessoa da equipe, com tempo produtivo, ocioso e destaques da semana" },
+    produto: {
+      nome: "Pulso",
+      teste: PULSO + "/cadastro?" + PULSO_UTM,
+      demo: PULSO + "/conheca?demo=1&" + PULSO_UTM,
+      miudo: "14 dias grátis · sem cartão de crédito · cada computador pronto em 2 minutos",
+      ctaTit: "Veja a sua equipe no Pulso ainda esta semana.",
+      ctaTxt: "Crie a conta, instale no primeiro computador e acompanhe o dia de hoje. Se tiver dúvida, fale com a gente no WhatsApp.",
+      preco: [["Essencial", "14.90"], ["Profissional", "19.90"]],
+    },
+    recTit: "Tudo o que o gestor precisa saber, sem perguntar a ninguém.",
+    recRot: "O que o Pulso mostra",
+    recursos: [
+      ["Quem está trabalhando agora", "A tela Ao vivo mostra quem está no computador, em qual programa e há quanto tempo, e separa quem está parado ou sem sinal."],
+      ["Tempo produtivo e ocioso", "Cada programa e site é classificado do jeito da empresa. O Pulso calcula a produtividade de cada pessoa e de cada equipe, com meta própria."],
+      ["Banco de horas", "Compara o tempo no computador com a jornada, já descontando o almoço, e mostra o saldo de cada pessoa no mês, com planilha para baixar."],
+      ["Horas por projeto e cliente", "Mostra para qual cliente foi cada hora e quanto rende a hora de cada projeto, para cobrar certo e ver onde o tempo escapa."],
+      ["Resumo da semana e alertas", "Destaques escritos em português simples: quem caiu, quem usou o computador fora do horário, quem ficou muito tempo parado. Pronto para imprimir."],
+      ["LGPD resolvida dentro do sistema", "Política, termo de ciência e relatório de impacto gerados com os dados da empresa. Cada funcionário confirma a ciência e vê os próprios dados."],
+    ],
+    casosRot: "Veja por dentro",
+    casosTit: "A grade do dia da equipe inteira.",
+    casos: [
+      { nome: "Grade do dia", tag: "Visão geral do gestor", txt: "Cada pessoa é uma linha do dia, das 7h às 19h: traço cheio é tempo produtivo, listrado é improdutivo e pontilhado é ocioso. Em poucos segundos dá para ver como foi o dia de todo mundo, sem abrir planilha.", url: PULSO + "/conheca?demo=1&" + PULSO_UTM, linkTxt: "Abrir a demonstração ↗", img: "img/pulso-desk-1280.webp", set: "img/pulso-desk-1280.webp 1280w, img/pulso-desk-2560.webp 2560w" },
+    ],
+    notaCasos: "Telas da empresa de demonstração, com dados inventados.",
+    passosTit: "Funcionando hoje, em 4 passos.",
+    passos: [
+      ["Crie a conta", "Cadastro com nome e e-mail, sem cartão de crédito. Os 14 dias de teste liberam todos os recursos."],
+      ["Gere o código", "No painel, você gera um código de 6 números para cada computador da equipe."],
+      ["Instale no computador", "O funcionário baixa um programa pequeno para Windows, digita o código e confirma o aviso. Não precisa de técnico nem de senha de administrador."],
+      ["Acompanhe", "Em poucos minutos a pessoa aparece no painel, que abre no computador e no celular do gestor."],
+    ],
+    faq: [
+      ["É permitido monitorar o computador do funcionário?", "O computador e as ferramentas de trabalho são da empresa, e o acompanhamento do uso é aceito quando há transparência: o funcionário precisa saber o que é registrado e por quê. É isso que a LGPD pede, e o Pulso gera a política, o termo e registra a ciência de cada pessoa."],
+      ["O Pulso grava a tela ou o que a pessoa digita?", "Não. O Pulso registra o programa ou site em uso e se a pessoa estava ativa ou parada. Não grava tela, teclado, câmera nem microfone, e a empresa pode esconder até os títulos das janelas."],
+      ["Funciona com quem trabalha de casa?", "Sim. O Pulso envia pela internet, de qualquer lugar. Se a conexão cair, ele guarda os registros e manda quando voltar."],
+      ["Precisa de alguém de TI para instalar?", "Não. O funcionário baixa um programa pequeno, digita o código de 6 números e confirma o aviso. Não pede senha de administrador."],
+      ["Funciona em Mac?", "Por enquanto, o programa de registro é só para Windows 10 e 11. O painel do gestor abre em qualquer navegador, no computador ou no celular."],
+      ["Quanto custa?", "R$ 14,90 por pessoa acompanhada por mês no plano Essencial, e R$ 19,90 no Profissional, que inclui projetos e clientes, resumo da semana e metas por equipe. Sem fidelidade, com 14 dias grátis para testar."],
+    ],
+  },
   {
     slug: "sites-para-revenda-de-veiculos",
     menu: "Revenda de veículos",
@@ -51,8 +105,8 @@ const PAGINAS = [
   {
     slug: "sites-para-imobiliaria",
     menu: "Imobiliária",
-    title: "Site para imobiliária com catálogo e painel próprio | MAJEX",
-    desc: "Site para imobiliária com catálogo de imóveis com filtros, página para cada imóvel, simulador de financiamento, WhatsApp com o código do imóvel e painel para a equipe cadastrar sozinha.",
+    title: "Site para imobiliária com painel próprio | Veja um no ar",
+    desc: "Catálogo de imóveis com filtros, simulador de financiamento e WhatsApp com o código do imóvel. Sua equipe cadastra pelo celular. Veja um site no ar.",
     kicker: "Imobiliária · corretor · loteamento",
     h1: "Site para imobiliária com catálogo, filtros e painel da própria equipe.",
     lead: "Uma página para cada imóvel, busca com filtros, simulador de financiamento e WhatsApp já com o código do imóvel. E um painel só seu: a equipe cadastra, edita e marca como vendido sem depender de ninguém.",
@@ -142,8 +196,8 @@ const PAGINAS = [
   {
     slug: "sistemas-sob-medida",
     menu: "Sistemas sob medida",
-    title: "Sistemas sob medida e automação para empresas | MAJEX",
-    desc: "Sistemas sob medida para empresas: financeiro, estoque, departamento pessoal, central de mensagens no WhatsApp, orçamentos com projeto em 3D e integrações. Tudo no navegador, no computador e no celular.",
+    title: "Sistemas sob medida para empresas, do seu jeito | MAJEX",
+    desc: "Financeiro, estoque, orçamentos, WhatsApp e integrações feitos para o processo da sua empresa. No computador e no celular. Orçamento sem compromisso.",
     kicker: "Sistemas · automação · integrações",
     h1: "Sistemas sob medida que tiram o trabalho repetitivo da sua equipe.",
     lead: "A gente entende como a sua empresa trabalha hoje e transforma o que é repetitivo em sistema: menos planilha, menos retrabalho e a informação certa na hora certa. Roda no navegador, no computador e no celular, sem instalar nada.",
@@ -247,6 +301,7 @@ const PAGINAS = [
 
 // texto curto da imagem de compartilhamento (og/<slug>.jpg, feita por gerar-og.js)
 const OG = {
+  "sistema-de-monitoramento-de-funcionarios": { titulo: "Monitoramento de funcionários", frase: "O dia da equipe numa tela só, com a LGPD pronta.", kicker: "Pulso · produtividade", desk: "img/pulso-desk-1280.webp", cel: "img/pulso-cel-780.webp" },
   "sites-para-revenda-de-veiculos": { titulo: "Site para revenda de veículos", frase: "Estoque com fotos, busca pela parcela e WhatsApp em cada carro.", kicker: "Revenda · garagem", desk: "img/shot-1-1280.webp", cel: "img/shot-5-320.webp" },
   "sites-para-imobiliaria": { titulo: "Site para imobiliária", frase: "Catálogo com filtros, página para cada imóvel e painel da equipe.", kicker: "Imobiliária · corretor", desk: "img/kiesel-desk-1280.webp", cel: "img/kiesel-cel-320.webp" },
   "cardapio-digital-com-pedido-no-whatsapp": { titulo: "Cardápio digital com pedido no WhatsApp", frase: "Sem app e sem comissão por pedido.", kicker: "Lancheria · restaurante", desk: "img/shot-3-1280.webp", cel: "img/shot-7-360.webp" },
@@ -320,7 +375,10 @@ function pagina(P) {
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Início", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: P.menu, item: url }] },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: P.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
-  const H = P.hero;
+  const H = P.hero, PR = P.produto;
+  if (PR) ld[0] = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: PR.nome, applicationCategory: "BusinessApplication", operatingSystem: "Windows 10, Windows 11, navegador", description: P.desc, url: PR.teste.split("/cadastro")[0] + "/", image: SITE + "/" + H.desk,
+    offers: PR.preco.map(([n, v]) => ({ "@type": "Offer", name: n, price: v, priceCurrency: "BRL", description: "Por pessoa acompanhada, por mês" })),
+    publisher: { "@type": "Organization", name: "MAJEX Digital Solutions", url: SITE + "/" } };
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -361,7 +419,7 @@ function pagina(P) {
   <div class="wrap topo-in">
     <a class="marca" href="/" aria-label="MAJEX Digital Solutions, página inicial">${LOGO}<span><b>MAJEX</b><small>DIGITAL SOLUTIONS</small></span></a>
     <nav class="topo-nav" aria-label="Principal"><a href="/#portfolio">Portfólio</a><a href="/#sistemas">Sistemas</a><a href="/#faq">Dúvidas</a></nav>
-    <a class="btn btn-zap btn-p" href="${zap(P.msg)}" target="_blank" rel="noopener">${ZAPI}<span>Orçamento</span></a>
+    ${PR ? `<a class="btn btn-zap btn-p" href="${PR.teste}" target="_blank" rel="noopener"><span>Testar grátis</span></a>` : `<a class="btn btn-zap btn-p" href="${zap(P.msg)}" target="_blank" rel="noopener">${ZAPI}<span>Orçamento</span></a>`}
   </div>
 </header>
 <main id="conteudo">
@@ -373,10 +431,11 @@ function pagina(P) {
         <h1>${esc(P.h1)}</h1>
         <p class="lead">${esc(P.lead)}</p>
         <div class="acoes">
-          <a class="btn btn-zap" href="${zap(P.msg)}" target="_blank" rel="noopener">${ZAPI}<span>Pedir orçamento no WhatsApp</span></a>
-          <a class="btn btn-sec" href="#casos">Ver trabalhos</a>
+          ${PR ? `<a class="btn btn-zap" href="${PR.teste}" target="_blank" rel="noopener"><span>Testar 14 dias grátis</span></a>
+          <a class="btn btn-sec" href="${PR.demo}" target="_blank" rel="noopener">Ver a demonstração</a>` : `<a class="btn btn-zap" href="${zap(P.msg)}" target="_blank" rel="noopener">${ZAPI}<span>Pedir orçamento no WhatsApp</span></a>
+          <a class="btn btn-sec" href="#casos">Ver trabalhos</a>`}
         </div>
-        <p class="miudo">Orçamento gratuito · valor e prazo combinados antes de começar</p>
+        <p class="miudo">${PR ? esc(PR.miudo) : "Orçamento gratuito · valor e prazo combinados antes de começar"}</p>
       </div>
       <div class="hero-vis">
         <div class="janela"><div class="barra"><i></i><i></i><i></i><b>${esc(H.host)}</b></div><img src="/${H.desk}" srcset="${H.deskSet.split(", ").map((x) => "/" + x).join(", ")}" sizes="(max-width:900px) 92vw, 560px" width="1280" height="800" alt="${esc(H.alt)}" fetchpriority="high"></div>
@@ -387,7 +446,7 @@ function pagina(P) {
 
   <section class="sec">
     <div class="wrap">
-      <p class="rotulo">O que vem no projeto</p>
+      <p class="rotulo">${esc(P.recRot || "O que vem no projeto")}</p>
       <h2>${P.recTit || "Feito para vender, não só para enfeitar."}</h2>
       <div class="grade">
         ${P.recursos.map(([t, d]) => `<article class="item">${ICONE}<h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("\n        ")}
@@ -397,13 +456,13 @@ function pagina(P) {
 
   <section class="sec sec-alt" id="casos">
     <div class="wrap">
-      <p class="rotulo">Trabalhos</p>
-      <h2>${P.casos.length > 1 ? "Projetos que já estão funcionando." : "Um projeto que já está funcionando."}</h2>
+      <p class="rotulo">${esc(P.casosRot || "Trabalhos")}</p>
+      <h2>${P.casosTit || (P.casos.length > 1 ? "Projetos que já estão funcionando." : "Um projeto que já está funcionando.")}</h2>
       <p class="sub">${esc(P.notaCasos)}</p>
       <div class="casos">
         ${P.casos.map((c) => `<article class="caso">
           <div class="caso-img"><img src="/${c.img}" srcset="${c.set.split(", ").map((x) => "/" + x).join(", ")}" sizes="(max-width:900px) 92vw, 600px" width="1280" height="800" alt="${esc(c.nome)}" loading="lazy" decoding="async"></div>
-          <div class="caso-tx"><p class="tag">${esc(c.tag)}</p><h3>${esc(c.nome)}</h3><p>${esc(c.txt)}</p>${c.url ? `<a class="link" href="${c.url}" target="_blank" rel="noopener">Abrir o site ↗</a>` : ""}</div>
+          <div class="caso-tx"><p class="tag">${esc(c.tag)}</p><h3>${esc(c.nome)}</h3><p>${esc(c.txt)}</p>${c.url ? `<a class="link" href="${c.url}" target="_blank" rel="noopener">${esc(c.linkTxt || "Abrir o site ↗")}</a>` : ""}</div>
         </article>`).join("\n        ")}
       </div>
     </div>
@@ -440,9 +499,9 @@ ${P.cidades ? `
 
   <section class="cta">
     <div class="wrap cta-in">
-      <h2>Vamos conversar sobre o seu projeto?</h2>
-      <p>Me conta como a sua empresa trabalha hoje. Eu te mando uma proposta com escopo, prazo e valor fechados, sem compromisso.</p>
-      <a class="btn btn-zap" href="${zap(P.msg)}" target="_blank" rel="noopener">${ZAPI}<span>Chamar no WhatsApp</span></a>
+      <h2>${PR ? esc(PR.ctaTit) : "Vamos conversar sobre o seu projeto?"}</h2>
+      <p>${PR ? esc(PR.ctaTxt) : "Me conta como a sua empresa trabalha hoje. Eu te mando uma proposta com escopo, prazo e valor fechados, sem compromisso."}</p>
+      ${PR ? `<a class="btn btn-zap" href="${PR.teste}" target="_blank" rel="noopener"><span>Testar 14 dias grátis</span></a> <a class="btn btn-sec" href="${zap(P.msg)}" target="_blank" rel="noopener">${ZAPI}<span>Tirar dúvida no WhatsApp</span></a>` : `<a class="btn btn-zap" href="${zap(P.msg)}" target="_blank" rel="noopener">${ZAPI}<span>Chamar no WhatsApp</span></a>`}
     </div>
   </section>
 </main>

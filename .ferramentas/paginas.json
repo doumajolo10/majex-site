@@ -1,5 +1,16 @@
 [
  {
+  "slug": "sistema-de-monitoramento-de-funcionarios",
+  "menu": "Monitoramento de equipe",
+  "og": {
+   "titulo": "Monitoramento de funcionários",
+   "frase": "O dia da equipe numa tela só, com a LGPD pronta.",
+   "kicker": "Pulso · produtividade",
+   "desk": "img/pulso-desk-1280.webp",
+   "cel": "img/pulso-cel-780.webp"
+  }
+ },
+ {
   "slug": "sites-para-revenda-de-veiculos",
   "menu": "Revenda de veículos",
   "og": {
