@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR" data-ramo="clínica odontológica">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Odonto Vila Nova · site modelo da MAJEX</title>
+<meta name="description" content="Site modelo de clínica odontológica: a pessoa gira a arcada em 3D, toca no dente que incomoda e marca a consulta.">
+<style>
+@font-face{font-family:Out;src:url(../f/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inst;src:url(../f/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--fundo:#1233e0;--fundo2:#0a1fa8;--tinta:#060f45;--claro:#e9edff;--branco:#fff;--dor:#ff5b3a;--t:Out,sans-serif;--b:Inst,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}body{background:var(--branco);color:var(--tinta);font:500 17px/1.55 var(--b)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--dor);outline-offset:3px}
+.l{width:min(1200px,calc(100% - 80px));margin-inline:auto}
+.topo{background:radial-gradient(60% 75% at 69% 46%,#2f55ff 0,var(--fundo) 52%,var(--fundo2) 100%);color:#fff;min-height:clamp(690px,100vh,860px);position:relative;overflow:clip}
+header{position:relative;z-index:4;display:flex;align-items:center;gap:32px;padding:24px 0;pointer-events:none}header>*{pointer-events:auto}header b{white-space:nowrap;font:700 23px/1 var(--t);margin-right:auto}header nav{display:flex;gap:28px}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.bt{white-space:nowrap;border:0;background:#fff;color:var(--tinta);border-radius:14px;min-height:50px;padding:0 22px;font-weight:700;text-decoration:none;display:inline-grid;place-items:center;transition:background .2s,transform .15s}.bt:hover{background:var(--claro)}.bt:active{transform:scale(.97)}
+.boca{position:absolute;inset:0;z-index:1;cursor:grab;touch-action:pan-y}.boca:active{cursor:grabbing}.boca canvas{width:100%;height:100%;display:block}
+.pts button{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px;border:0;padding:0;background:none;border-radius:50%;pointer-events:none;color:transparent;font-size:0}
+.lbl{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transition:opacity .25s}.lbl i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--dor);border:3px solid #fff}.lbl i::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #fff;animation:pul 1.9s ease-out infinite}@keyframes pul{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.cena{position:relative;z-index:3;pointer-events:none;max-width:498px}.cena .ficha{pointer-events:auto}
+h1{font:700 clamp(54px,7vw,92px)/.94 var(--t);letter-spacing:-.04em;margin:34px 0 0;text-wrap:balance}
+.ficha{margin-top:30px;background:#fff;color:var(--tinta);border-radius:24px;padding:22px 24px 24px}.ficha h2{font:700 27px/1.1 var(--t);letter-spacing:-.02em;margin:0}.ficha p{color:#33407c;margin:4px 0 14px;font-size:16px}
+.sn,.hs{display:grid;gap:7px;grid-template-columns:repeat(2,1fr)}.hs{grid-template-columns:repeat(4,1fr);margin-top:14px}.sn button,.hs button{border:0;background:var(--claro);border-radius:11px;min-height:46px;font-weight:600;font-size:16px;transition:background .2s}.sn button:hover,.hs button:hover{background:#d5dcff}.sn button[aria-pressed=true],.hs button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.marca{width:100%;margin-top:14px;background:var(--dor);color:#2a0700;min-height:58px;font-size:18px}.marca:hover{background:#ff7a5c}
+.sem3d .boca{position:static;padding:20px 40px}.sem3d .boca canvas,.sem3d .lbl{display:none}.sem3d .pts{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:520px}.sem3d .pts button{position:static;margin:0;width:auto;height:46px;font-size:16px;color:var(--tinta);background:#fff;border-radius:10px;pointer-events:auto}.sem3d .pts [aria-pressed=true]{background:var(--dor)}
+h2.g{font:700 clamp(40px,5.6vw,74px)/.96 var(--t);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.sim{padding:104px 0 96px}.sim .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 50px}.sim .cab p{max-width:26em;margin:0}
+.abas{display:flex;gap:8px;margin:36px 0 0}.abas button{border:0;background:var(--claro);border-radius:14px 14px 0 0;min-height:58px;padding:0 30px;font:650 19px/1 var(--t)}.abas button:hover{background:#d5dcff}.abas button[aria-selected=true]{background:var(--tinta);color:#fff}
+.palco{position:relative;background:radial-gradient(70% 90% at 50% 38%,#2540b8 0,#0d1c6e 52%,var(--tinta) 100%);border-radius:0 26px 26px 26px;height:600px;overflow:hidden;color:#fff}.palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}.palco canvas:active{cursor:grabbing}
+.mesa{position:absolute;left:26px;right:26px;bottom:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:34px;align-items:center;background:#fff;color:var(--tinta);border-radius:20px;padding:18px 20px 18px 26px}.mesa h3{font:700 25px/1.1 var(--t);letter-spacing:-.02em;margin:0}.mesa p{margin:3px 0 0;font-size:16px;color:#33407c;min-height:3.1em}
+.reg{position:relative;padding-top:2px}.reg label{display:flex;justify-content:space-between;font-weight:650}.reg input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:ew-resize;--p:0%}.reg input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--fundo) var(--p),#c9d1f6 var(--p))}.reg input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:var(--dor);border:5px solid #fff;box-shadow:0 3px 12px rgba(6,15,69,.4)}.reg input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--fundo) var(--p),#c9d1f6 var(--p))}.reg input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--dor);border:5px solid #fff}
+.mesa .bt{background:var(--tinta);color:#fff;min-height:58px;padding:0 26px}.mesa .bt:hover{background:var(--fundo)}
+.trat{padding:0 0 100px}.trat .l{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:70px;align-items:start}.trat ul{list-style:none;margin:0;padding:0}.trat li{display:grid;grid-template-columns:minmax(0,1fr) 92px 118px auto;gap:20px;align-items:center;border-bottom:2px solid #d8def8;padding:15px 0}.trat li:first-child{border-top:2px solid #d8def8}.trat li b{font:650 24px/1.15 var(--t);letter-spacing:-.02em}.trat li span:nth-of-type(2){font-weight:700}.trat .bt{background:var(--claro)}.trat .bt:hover{background:#d5dcff}.trat h2+p{margin:18px 0 0;max-width:22em}
+.hora{background:var(--dor);color:#2a0700;padding:84px 0}.hora .l{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:60px;align-items:end}.hora p{margin:0;font-size:19px;line-height:1.7}.hora .bt{margin-top:18px}
+footer{background:var(--tinta);color:#d5dcff;padding:40px 0}footer .l{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}footer a{text-underline-offset:4px}
+@media (max-height:790px) and (min-width:761px){h1{font-size:clamp(50px,6vw,74px);margin-top:14px}.ficha{margin-top:22px;padding:18px 22px 20px}header{padding:18px 0}}
+@media (max-width:1000px) and (min-width:761px){.cena{max-width:344px}h1{font-size:46px}.ficha{padding:18px 18px 20px}.mesa{grid-template-columns:minmax(0,1fr) auto}.reg{grid-row:1;grid-column:1/-1}.trat .l{grid-template-columns:minmax(0,1fr);gap:34px}}
+@media (max-width:760px){.l{width:calc(100% - 36px)}header nav{display:none}header{padding:16px 0;gap:12px}header b{font-size:20px}header .bt{min-height:46px;padding:0 15px;font-size:16px}
+.topo{min-height:0;background:radial-gradient(90% 340px at 50% 400px,#2f55ff 0,var(--fundo) 60%,var(--fundo2) 100%)}h1{font-size:51px;margin-top:6px}.boca{position:relative;inset:auto;height:410px;margin:-14px 0 -16px}.cena{display:contents}.topo .l.mio{display:flow-root;padding-bottom:26px}.topo .l.mio .ficha{position:relative;z-index:3;margin:0;padding:18px}
+.sim{padding:66px 0 60px}.abas{gap:5px;margin-top:26px}.abas button{flex:1;padding:0 4px;font-size:16px;min-height:52px}.palco{height:660px;border-radius:0 0 22px 22px}.mesa{left:10px;right:10px;bottom:10px;grid-template-columns:minmax(0,1fr);gap:8px;padding:16px}.mesa .bt{width:100%}
+.trat{padding-bottom:64px}.trat .l{grid-template-columns:minmax(0,1fr);gap:28px}.trat li{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}.trat li b{font-size:22px}.trat li span{grid-column:1}.trat li .bt{grid-column:2;grid-row:1/4}.trat li span:nth-of-type(1){grid-row:2}.hora{padding:60px 0}.hora .l{grid-template-columns:minmax(0,1fr);gap:26px}}
+@media (max-width:340px){header .bt{display:none}}
+</style>
+</head>
+<body>
+<div class="topo">
+<div class="l"><header><b>Odonto Vila Nova</b><nav><a href="#sim">Simular</a><a href="#trat">Preços</a><a href="#hora">Horários</a></nav><a class="bt" href="#trat">Marcar consulta</a></header></div>
+<div class="l tit"><div class="cena"><h1>Toque no dente que incomoda.</h1></div></div>
+<div class="boca" role="group" aria-label="Arcada em 3D. Arraste para girar e toque em um dente."><canvas></canvas><div class="pts"></div><div class="lbl"><i></i></div></div>
+<div class="l mio"><div class="cena"><div class="ficha"><h2 id="qual" aria-live="polite"></h2><p id="oque"></p>
+<div class="sn" role="group" aria-label="O que você sente"><button type="button" aria-pressed="true">Dói com gelado</button><button type="button">Dói ao mastigar</button><button type="button">Quebrou</button><button type="button">Sangra a gengiva</button></div>
+<div class="hs" role="group" aria-label="Horários livres amanhã"><button type="button">8h30</button><button type="button">10h</button><button type="button" aria-pressed="true">14h</button><button type="button">16h30</button></div>
+<button class="bt marca" type="button">Marcar para amanhã</button></div></div></div>
+</div>
+<main>
+<section class="sim" id="sim"><div class="l"><div class="cab"><h2 class="g">Veja antes de fazer.</h2><p>Arraste o botão e acompanhe o tratamento do primeiro ao último dia.</p></div>
+<div class="abas" role="tablist"><button type="button" role="tab" data-a="aparelho">Aparelho</button><button type="button" role="tab" data-a="clareamento">Clareamento</button><button type="button" role="tab" data-a="implante">Implante</button></div>
+<div class="palco"><canvas></canvas><div class="mesa"><div aria-live="polite"><h3 id="st"></h3><p id="sp"></p></div><div class="reg"><label for="sr"><span id="s0"></span><span id="s1"></span></label><input id="sr" type="range" min="0" max="1" step="0.001" value="0"></div><button class="bt" type="button" id="sb"></button></div></div>
+</div></section>
+<section class="trat" id="trat"><div class="l"><div><h2 class="g">Preço na mesa.</h2><p>O valor fechado sai na primeira consulta, por escrito.</p></div><ul>
+<li><b>Urgência</b><span>hoje</span><span>R$ 150</span><button class="bt" data-t="atendimento de urgência">Marcar</button></li>
+<li><b>Limpeza</b><span>40 min</span><span>R$ 180</span><button class="bt" data-t="limpeza">Marcar</button></li>
+<li><b>Clareamento</b><span>3 sessões</span><span>R$ 690</span><button class="bt" data-t="clareamento">Marcar</button></li>
+<li><b>Aparelho</b><span>por mês</span><span>R$ 129</span><button class="bt" data-t="avaliação para aparelho">Marcar</button></li>
+<li><b>Implante</b><span>4 meses</span><span>R$ 2.400</span><button class="bt" data-t="avaliação para implante">Marcar</button></li>
+</ul></div></section>
+<section class="hora" id="hora"><div class="l"><h2 class="g" id="ab">Aberto até as 20h nas terças e quintas.</h2><div><p>Segunda, quarta e sexta: 8h às 18h<br>Terça e quinta: 8h às 20h<br>Sábado: 8h às 12h</p><button class="bt" type="button" data-t="uma consulta">Escolher um horário</button></div></div></section>
+</main>
+<footer><div class="l"><span>Odonto Vila Nova</span><span>Site modelo da <a href="https://majexsites.com.br/">MAJEX</a>. Nome, preços e horários são de exemplo.</span></div></footer>
+<script src="../base.js"></script><script src="../m3d.js"></script><script src="dentes.js"></script><script src="cena.js"></script>
+</body></html>
